@@ -1,7 +1,7 @@
 // -----------------------------------------------------------------------------------------
 //   author          : Kutay Coskuner
 //   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)
-//   last update     : 2026-11-22
+//   last update     : 2026-11-28
 //   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 //                     Check outputs before relying on them.
 // -----------------------------------------------------------------------------------------
@@ -26,11 +26,13 @@ import {
 	MODEL_POSITION,
 	MODEL_ROTATION,
 	MODEL_SCALE,
+	NDC_POINT,
 	PERSPECTIVE,
 	PLACEMENT,
 	POINT,
 	ROTATION,
 	SCALE,
+	SCREEN,
 	TRANSLATION,
 	VALUE_LIMIT,
 	type KindId
@@ -45,6 +47,7 @@ import {
 	scaling,
 	translation,
 	viewMatrix,
+	viewportMatrix,
 	type Mat4
 } from '$lib/transformMath';
 import type { Vec3 } from '$lib/vectorMath';
@@ -77,6 +80,12 @@ export interface InputRow {
 	min: number;
 	max: number;
 	step: number;
+}
+
+/** One end of a step between spaces: its name and how many numbers a point has there. */
+export interface SpaceEnd {
+	name: string;
+	dims: string;
 }
 
 export interface TransformKind {
@@ -112,6 +121,9 @@ export interface TransformKind {
 	divide?: boolean;
 	/** false: shown in the switch but not chosen yet (later). */
 	ready: boolean;
+	/** The spaces page: the space a point starts in (t = 0) and ends in (t = 1), shown above
+	 *  the bar and on its end buttons. */
+	spaces?: { from: SpaceEnd; to: SpaceEnd };
 	/** The typed values: a Vec3 store (editable cells or `inputs`), or a read-only
 	 *  combination of `inputRows` (a Placement for local -> world). */
 	values?: Writable<Vec3> | Readable<unknown>;
@@ -134,12 +146,29 @@ export interface TransformKind {
 
 const AXES: Axis[] = ['x', 'y', 'z'];
 
+// the spaces of the pipeline, each named once: where a step starts and ends (`spaces`)
+const SPACE = {
+	local: { name: 'local space', dims: '3D' },
+	world: { name: 'world space', dims: '3D' },
+	camera: { name: 'camera space', dims: '3D' },
+	clip: { name: 'clip space', dims: '4D: x, y, z, w' },
+	ndc: { name: 'NDC', dims: '3D: the cube -1..1' },
+	screen: { name: 'screen space', dims: '3D: pixels + depth' },
+	plane: { name: 'the plane z = 0', dims: '2D' }
+} satisfies Record<string, SpaceEnd>;
+
 // camera -> clip and clip -> NDC: a perspective camera's frustum as field of view, near and
 // far, each with its own range (one store, CLIP_FRUSTUM, so both steps share the camera)
 const FRUSTUM_INPUTS: TransformKind['inputs'] = [
 	{ axis: 'x', symbol: 'fov', min: 10, max: 150, step: 5 },
 	{ axis: 'y', symbol: 'near', min: 0.5, max: 5, step: 0.5 },
 	{ axis: 'z', symbol: 'far', min: 2, max: 30, step: 1 }
+];
+
+// NDC -> screen: the screen's size in pixels
+const SCREEN_INPUTS: TransformKind['inputs'] = [
+	{ axis: 'x', symbol: 'width', min: 2, max: 16, step: 1 },
+	{ axis: 'y', symbol: 'height', min: 2, max: 16, step: 1 }
 ];
 
 export const KINDS: TransformKind[] = [
@@ -193,6 +222,7 @@ export const KINDS: TransformKind[] = [
 	},
 	{
 		id: 'local-to-world',
+		spaces: { from: SPACE.local, to: SPACE.world },
 		group: '3d-3d',
 		label: 'local → world',
 		symbol: 'M',
@@ -218,6 +248,7 @@ export const KINDS: TransformKind[] = [
 	},
 	{
 		id: 'world-to-camera',
+		spaces: { from: SPACE.world, to: SPACE.camera },
 		group: '3d-3d',
 		label: 'world → camera',
 		symbol: 'V',
@@ -236,6 +267,7 @@ export const KINDS: TransformKind[] = [
 		// 3D -> 3D (in 4D): the matrix P and the clip test; the viewport stays in camera
 		// space, clip space has no shape to draw
 		id: 'clip-space',
+		spaces: { from: SPACE.camera, to: SPACE.clip },
 		group: '3d-3d',
 		label: 'camera → clip',
 		symbol: 'P',
@@ -252,6 +284,7 @@ export const KINDS: TransformKind[] = [
 	{
 		// 3D -> 3D: the divide by w -- the frustum squeezes into the cube, depth kept
 		id: 'ndc',
+		spaces: { from: SPACE.clip, to: SPACE.ndc },
 		group: '3d-3d',
 		label: 'clip → NDC',
 		symbol: 'P',
@@ -268,7 +301,25 @@ export const KINDS: TransformKind[] = [
 		divide: true
 	},
 	{
+		// 3D -> 3D: the viewport transform -- x and y become pixels, z the depth 0..1; still 3D,
+		// nothing is thrown away (the picture becomes 2D only in the depth test, later)
+		id: 'screen',
+		spaces: { from: SPACE.ndc, to: SPACE.screen },
+		group: '3d-3d',
+		label: 'NDC → screen',
+		symbol: 'W',
+		valueSymbol: '',
+		ready: true,
+		values: SCREEN,
+		matrix: viewportMatrix,
+		point: NDC_POINT,
+		inputs: SCREEN_INPUTS,
+		inputsHint: 'pixels, counted from the bottom left; depth 0..1',
+		plainInputs: true // not x, y, z
+	},
+	{
 		id: 'orthographic',
+		spaces: { from: SPACE.world, to: SPACE.plane },
 		group: '3d-2d',
 		label: 'orthographic',
 		symbol: 'P',
@@ -279,6 +330,7 @@ export const KINDS: TransformKind[] = [
 	},
 	{
 		id: 'perspective',
+		spaces: { from: SPACE.world, to: SPACE.plane },
 		group: '3d-2d',
 		label: 'perspective',
 		symbol: 'P',

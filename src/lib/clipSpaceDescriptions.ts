@@ -1,7 +1,7 @@
 // -----------------------------------------------------------------------------------------
 //   author          : Kutay Coskuner
 //   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)
-//   last update     : 2026-11-25
+//   last update     : 2026-11-28
 //   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 //                     Check outputs before relying on them.
 // -----------------------------------------------------------------------------------------
@@ -18,7 +18,7 @@ const NOT_YET_2D: Section = {
 	title: 'Not yet 2D',
 	blocks: [
 		{
-			text: 'Depth goes along in every step so far: $P$ has an inverse, and the divide keeps $z$. The picture becomes 2D only when the screen reads $x$ and $y$ as the place in the picture; $z$ goes to the depth test (what is in front).'
+			text: 'Depth goes along in every step so far: $P$ has an inverse, and the divide keeps $z$; so does the next one, NDC to screen ($z$ becomes the depth $0..1$). The picture becomes 2D only when the depth test keeps, per pixel, the nearest -- then the depth is used up.'
 		}
 	]
 };

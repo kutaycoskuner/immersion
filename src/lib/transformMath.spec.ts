@@ -25,10 +25,12 @@ import {
 	multiply,
 	orthographic,
 	perspective,
+	pixelOf,
 	rotation,
 	scaling,
 	translation,
 	viewMatrix,
+	viewportMatrix,
 	zMirror
 } from './transformMath';
 
@@ -202,6 +204,46 @@ describe('camera -> clip (perspective camera)', () => {
 			const far = applyPoint(clipSqueeze(frustum, t), [0, 0, -15, 1])[2];
 			expect(near).toBeGreaterThan(far);
 		}
+	});
+});
+
+describe('NDC -> screen (viewport matrix)', () => {
+	const size = { x: 8, y: 6, z: 0 }; // width, height in pixels
+	const close = (a: number[], b: number[]) => a.forEach((v, k) => expect(v).toBeCloseTo(b[k], 10));
+
+	it('is the identity at t = 0', () => {
+		expect(viewportMatrix(size, 0)).toEqual(identity());
+	});
+
+	it("puts the cube's corners on the screen's, z on the depth 0..1", () => {
+		const W = viewportMatrix(size);
+		close(apply(W, [-1, -1, -1, 1]), [0, 0, 0, 1]); // bottom left, near
+		close(apply(W, [1, 1, 1, 1]), [8, 6, 1, 1]); // top right, far
+		close(apply(W, [0, 0, 0, 1]), [4, 3, 0.5, 1]); // the middle
+	});
+
+	it('is affine: w stays 1', () => {
+		expect(viewportMatrix(size)[3]).toEqual([0, 0, 0, 1]);
+	});
+
+	it('finds the pixel a point falls in, none off the screen', () => {
+		const W = viewportMatrix(size);
+		expect(pixelOf(apply(W, [-1, -1, -1, 1]), size)).toEqual({ i: 0, j: 0 });
+		expect(pixelOf(apply(W, [0.3, 0.15, 0.8, 1]), size)).toEqual({ i: 5, j: 3 });
+		expect(pixelOf(apply(W, [1.2, 0, 0, 1]), size)).toBeNull(); // right of the screen
+		expect(pixelOf(apply(W, [0, 0, 1.5, 1]), size)).toBeNull(); // beyond far
+	});
+
+	it('after P and the divide, lands where three.js projects the point', () => {
+		const frustum = { x: 60, y: 1, z: 15 };
+		const camera = new PerspectiveCamera(60, 1, 1, 15);
+		camera.updateMatrixWorld();
+		const ndc = new Vector3(1, 0.5, -6).project(camera); // camera at the origin
+		const screen = apply(
+			viewportMatrix(size),
+			applyPoint(clipPerspective(frustum), [1, 0.5, -6, 1])
+		);
+		close(screen.slice(0, 3), [((ndc.x + 1) / 2) * 8, ((ndc.y + 1) / 2) * 6, (ndc.z + 1) / 2]);
 	});
 });
 

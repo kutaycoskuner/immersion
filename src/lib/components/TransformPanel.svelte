@@ -2,7 +2,7 @@
 	// -----------------------------------------------------------------------------------------
 	//   author          : Kutay Coskuner
 	//   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)
-	//   last update     : 2026-11-25
+	//   last update     : 2026-11-28
 	//   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 	//                     Check outputs before relying on them.
 	// -----------------------------------------------------------------------------------------
@@ -17,6 +17,8 @@
 	//                         typed in, p' is the result
 	//   2. M(t) · p = p'(t)   the stage t: every number follows the bar
 	//   bar                   drag t from 0 (before) to 1 (after); the end buttons jump there
+	// On the spaces page a line above the bar names the space the point starts in and the one
+	// it ends in (the kind's `spaces`); the bar's end buttons carry the same names.
 	// Kinds with `noStage` (camera -> clip: nothing to animate) show only row 1.
 	// Writes the kind's values store, its point (POINT, or its own) and STAGE
 	// ($lib/stores/transform); the scene and the description follow them live. Each row
@@ -131,7 +133,19 @@
 </script>
 
 <div class="panel">
-	<!-- the stage bar first, right under the kind switch: seen without scrolling -->
+	<!-- from which space to which, then the stage bar, right under the kind switch: seen
+	     without scrolling -->
+	{#if kind.spaces}
+		<div class="spaces" aria-label="from which space to which">
+			<span class="from">from</span>
+			<span class="space">{kind.spaces.from.name}</span>
+			<span class="dims">{kind.spaces.from.dims}</span>
+			<span class="arrow">→</span>
+			<span class="from">to</span>
+			<span class="space">{kind.spaces.to.name}</span>
+			<span class="dims">{kind.spaces.to.dims}</span>
+		</div>
+	{/if}
 	{#if !kind.noStage}
 		<div class="stage-bar">
 			<button
@@ -139,7 +153,7 @@
 				class:selected={$STAGE === STAGES[0].t}
 				onclick={() => STAGE.set(STAGES[0].t)}
 			>
-				{STAGES[0].t} · {STAGES[0].label}
+				{STAGES[0].t} · {kind.spaces?.from.name ?? STAGES[0].label}
 			</button>
 			<input
 				type="range"
@@ -156,7 +170,7 @@
 				class:selected={$STAGE === STAGES[1].t}
 				onclick={() => STAGE.set(STAGES[1].t)}
 			>
-				{STAGES[1].t} · {STAGES[1].label}
+				{STAGES[1].t} · {kind.spaces?.to.name ?? STAGES[1].label}
 			</button>
 		</div>
 	{/if}
@@ -255,6 +269,29 @@
 	/* under several input rows (local -> world) rather than beside one */
 	.rows-hint {
 		margin: -0.5rem 0 0;
+	}
+
+	/* from which space to which: the two names stand out, their dimensions quieter */
+	.spaces {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.4em;
+		font-size: 1.05rem;
+	}
+	.spaces .space {
+		font-weight: bold;
+	}
+	.spaces .from,
+	.spaces .dims {
+		font-size: 0.8em;
+		opacity: 0.6;
+	}
+	.spaces .dims {
+		margin-right: 0.3em;
+	}
+	.spaces .arrow {
+		margin: 0 0.3em;
 	}
 
 	/* the bar: first in the panel, a dashed line under it as between the rows */

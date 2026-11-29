@@ -1,7 +1,7 @@
 // -----------------------------------------------------------------------------------------
 //   author          : Kutay Coskuner
 //   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)
-//   last update     : 2026-11-22
+//   last update     : 2026-11-28
 //   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 //                     Check outputs before relying on them.
 // -----------------------------------------------------------------------------------------
@@ -276,6 +276,42 @@ export function clipTest(p: Vec4): { x: boolean; y: boolean; z: boolean; inside:
 	const ok = (v: number) => w > 0 && -w - 1e-12 <= v && v <= w + 1e-12;
 	const result = { x: ok(p[0]), y: ok(p[1]), z: ok(p[2]) };
 	return { ...result, inside: result.x && result.y && result.z };
+}
+
+// ---- NDC -> screen ----------------------------------------------------------------------
+// The last step: the viewport transform (OpenGL's glViewport and glDepthRange 0..1). x and y
+// go from -1..1 to pixels, counted from the bottom-left corner, as OpenGL's window
+// coordinates do; z goes from -1..1 to the depth 0..1 (near 0, far 1) for the depth test.
+// The typed values are a Vec3: x = width, y = height in pixels (z unused).
+
+/**
+ * The viewport matrix W, NDC -> screen, t of the way: scale by half the size, shift by half
+ * the size, so -1 lands on 0 and +1 on the width (height); z: half, plus a half. Affine (w
+ * stays 1): a stretch and a shift, no divide.
+ */
+export function viewportMatrix(values: Vec3, t = 1): Mat4 {
+	const [w, h] = [values.x, values.y];
+	const W = [
+		[w / 2, 0, 0, w / 2],
+		[0, h / 2, 0, h / 2],
+		[0, 0, 0.5, 0.5],
+		[0, 0, 0, 1]
+	];
+	const I = identity();
+	return clean(W.map((row, r) => row.map((v, c) => I[r][c] + t * (v - I[r][c]))));
+}
+
+/**
+ * The pixel a screen point falls in: column and row counted from 0 at the bottom left
+ * (pixel (i, j) covers i..i+1, j..j+1; its centre is at i + 0.5, j + 0.5), or null when it
+ * lies outside the screen or outside the depth range 0..1.
+ */
+export function pixelOf(p: Vec4, values: Vec3): { i: number; j: number } | null {
+	const [x, y, z] = p;
+	const i = Math.floor(x);
+	const j = Math.floor(y);
+	const inside = i >= 0 && i < values.x && j >= 0 && j < values.y && z >= 0 && z <= 1;
+	return inside ? { i, j } : null;
 }
 
 /** m · p for a point in homogeneous coordinates (w = 1 for points). */

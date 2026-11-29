@@ -1,7 +1,7 @@
 // -----------------------------------------------------------------------------------------
 //   author          : Kutay Coskuner
 //   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)
-//   last update     : 2026-11-25
+//   last update     : 2026-11-28
 //   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 //                     Check outputs before relying on them.
 // -----------------------------------------------------------------------------------------
@@ -18,6 +18,7 @@ import OrthographicDescription from '$lib/components/OrthographicDescription.sve
 import PerspectiveDescription from '$lib/components/PerspectiveDescription.svelte';
 import ClipSpaceDescription from '$lib/components/ClipSpaceDescription.svelte';
 import NdcDescription from '$lib/components/NdcDescription.svelte';
+import ScreenDescription from '$lib/components/ScreenDescription.svelte';
 import LocalToWorldDescription from '$lib/components/LocalToWorldDescription.svelte';
 import WorldToCameraDescription from '$lib/components/WorldToCameraDescription.svelte';
 
@@ -25,6 +26,8 @@ const point = { x: 1, y: -2, z: 0.5 };
 const inFront = { x: 1, y: 0.5, z: -6 }; // camera -> clip's point, in camera space
 const frustum = { x: 60, y: 1, z: 15 }; // fov, near, far
 const values = { x: 3, y: -1, z: 45 };
+const screen = { x: 8, y: 6, z: 0 }; // width, height in pixels
+const ndc = { x: 0.3, y: 0.15, z: 0.8 }; // NDC -> screen's point, inside the cube
 const placement = {
 	position: { x: 3, y: 1, z: -1 },
 	rotation: { x: 10, y: 45, z: -20 },
@@ -45,6 +48,9 @@ describe('transformation descriptions render without KaTeX errors', () => {
 				render(ClipSpaceDescription, { props: { frustum, point } }),
 				render(NdcDescription, { props: { frustum, point: inFront, t } }),
 				render(NdcDescription, { props: { frustum, point, t } }),
+				render(ScreenDescription, { props: { size: screen, point: ndc, t } }),
+				// off the screen: the pixel line says so instead
+				render(ScreenDescription, { props: { size: screen, point, t } }),
 				render(LocalToWorldDescription, { props: { placement, point, t } }),
 				render(WorldToCameraDescription, {
 					props: {

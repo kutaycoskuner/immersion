@@ -2,7 +2,7 @@
 	// -----------------------------------------------------------------------------------------
 	//   author          : Kutay Coskuner
 	//   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)
-	//   last update     : 2026-11-25
+	//   last update     : 2026-11-28
 	//   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 	//                     Check outputs before relying on them.
 	// -----------------------------------------------------------------------------------------
@@ -26,7 +26,13 @@
 	// numbers); clip -> NDC draws it through the squeeze S(t), divided by w by the GPU, so
 	// the frustum becomes the cube -1..1, and adds a corner picture of what the camera sees
 	// ($lib/three/clipSpaceView has the frustum parts).
-	// Follows KIND, every kind's values, POINT, CAMERA_POINT (the frustum steps' point) and
+	// NDC -> screen starts where clip -> NDC ends -- everything through P, divided by w (NDC
+	// as the GPU has it, near at -1) -- and draws that through the viewport matrix W(t): the
+	// cube -1..1 stretches into the screen's box, width x height pixels by the depth 0..1,
+	// with the pixel grid on its near face and the pixel the point falls in filled
+	// ($lib/three/screenView).
+	// Follows KIND, every kind's values, POINT, CAMERA_POINT (the frustum steps' point),
+	// NDC_POINT (the screen step's) and
 	// STAGE ($lib/stores/transform) live. Fills its area (Area.svelte); gizmo, keys and the
 	// orthographic switch through a ViewController.
 	import { onMount } from 'svelte';
@@ -49,15 +55,18 @@
 		outsidePlanes
 	} from '$lib/three/clipSpaceView';
 	import { textSprite } from '$lib/three/textSprite';
+	import { pixelCell, pixelGrid, screenLabels } from '$lib/three/screenView';
 	import {
 		apply,
 		applyPoint,
 		cameraMatrix,
+		clipPerspective,
 		flat,
 		frustumHalfSizes,
 		identity,
 		modelMatrix,
 		multiply,
+		pixelOf,
 		viewMatrix,
 		type CameraLook,
 		type Mat4,
@@ -74,6 +83,7 @@
 		CUBE_SIZE,
 		PROJECTION_PLACEMENT,
 		KIND,
+		NDC_POINT,
 		POINT,
 		POINT_COLOR,
 		STAGE,
@@ -296,6 +306,7 @@
 			values: {} as Partial<Record<KindId, unknown>>,
 			point: get(POINT),
 			cameraPoint: get(CAMERA_POINT), // camera -> clip's point, in camera space
+			ndcPoint: get(NDC_POINT), // NDC -> screen's point, in NDC
 			t: get(STAGE)
 		};
 		const IDENTITY = flat(identity());
@@ -353,11 +364,17 @@
 		}
 
 		/** The stage the frustum view is drawn at: camera -> clip stays at 0 (nothing moves),
-		 *  clip -> NDC follows the bar. */
-		const shownT = () => (state.kind === 'clip-space' ? 0 : state.t);
+		 *  clip -> NDC follows the bar, NDC -> screen starts after it (1: the eye is gone). */
+		const shownT = () => (state.kind === 'clip-space' ? 0 : state.kind === 'screen' ? 1 : state.t);
 
-		/** The point the chosen kind follows: camera -> clip's own (camera space) or POINT. */
-		const point = (): Vec3 => (kindById(state.kind).point ? state.cameraPoint : state.point);
+		/** The point the chosen kind follows: NDC -> screen's (NDC), the frustum steps' (camera
+		 *  space) or POINT. */
+		const point = (): Vec3 =>
+			state.kind === 'screen'
+				? state.ndcPoint
+				: kindById(state.kind).point
+					? state.cameraPoint
+					: state.point;
 
 		/**
 		 * Camera -> clip: the frustum (wire frame and see-through faces, the near face as the
@@ -366,12 +383,19 @@
 		 * the bar moves; once t > 0 the frustum's and both boxes' grey ghosts in camera space,
 		 * where they started.
 		 */
-		function addClipHelpers(m: Mat4, values: Vec3, companionStart: Mat4, moved: boolean) {
+		function addClipHelpers(
+			m: Mat4,
+			values: Vec3,
+			companionStart: Mat4,
+			moved: boolean,
+			lens: Mat4
+		) {
 			const frame = frustumFrame(values, CAMERA_COLOR);
 			const fill = frustumFill(values, CAMERA_COLOR);
 			place(frame, m);
 			place(fill, m);
-			helpers.add(frame, fill, ...frustumLabels(values, m, shownT(), CAMERA_COLOR));
+			helpers.add(frame, fill);
+			if (state.kind !== 'screen') helpers.add(...frustumLabels(values, m, shownT(), CAMERA_COLOR));
 			// the tip back to the eye, fading with the camera (the eye goes to infinity)
 			if (shownT() < CAMERA_FADE_END) {
 				const tip = frustumTip(values, CAMERA_COLOR, 0.45 * cameraOpacity());
@@ -379,9 +403,22 @@
 				helpers.add(tip);
 			}
 			if (!moved) return;
+			// the ghosts where they started: camera space, or NDC (lens = P) for the screen step
 			const start = frustumFrame(values, CAMERA_COLOR, 0.25);
-			place(start, identity());
-			helpers.add(start, ghostBox(companionStart));
+			place(start, lens);
+			helpers.add(start, ghostBox(multiply(lens, companionStart)));
+		}
+
+		/** NDC -> screen: the pixel grid, the pixel the point falls in (once the bar is past
+		 *  half way and the point is on the screen), and the labels, all under W(t). */
+		function addScreenHelpers(m: Mat4) {
+			const size = state.values.screen as Vec3 | undefined;
+			if (!size) return;
+			helpers.add(pixelGrid(size, m, EDGE_COLOR), ...screenLabels(size, m, state.t, EDGE_COLOR));
+			const kind = kindById('screen');
+			const onScreen = applyPoint(kind.matrix!(size, 1), homogeneous(state.ndcPoint));
+			const pixel = pixelOf(onScreen, size);
+			if (pixel && state.t >= 0.5) helpers.add(pixelCell(size, pixel.i, pixel.j, m, POINT_COLOR));
 		}
 
 		// camera -> clip: the boxes the camera cannot show (beyond far, behind the eye)
@@ -424,11 +461,13 @@
 				box.mesh.visible = drawable(m, box.start);
 				place(box.mesh, multiply(m, box.start));
 				setClipping(box.mesh, planes);
+				const screen = state.kind === 'screen';
+				if (screen && !box.mesh.visible) continue; // behind the eye: gone since the divide
 				const label = textSprite(box.data.label, box.data.color);
-				const [x, y, z] = apply(box.start, [0, 1.6, 0, 1]);
+				const [x, y, z] = applyPoint(screen ? multiply(m, box.start) : box.start, [0, 1.6, 0, 1]);
 				label.position.set(x, y, z);
 				helpers.add(label);
-				if (shownT() > 0) helpers.add(ghostBox(box.start));
+				if (shownT() > 0 && !screen) helpers.add(ghostBox(box.start));
 			}
 		}
 
@@ -554,8 +593,14 @@
 			const m = stageMatrix();
 			const look = state.values['world-to-camera'] as CameraLook | undefined;
 			const placement = state.values['local-to-world'] as Placement | undefined;
-			// camera -> clip and clip -> NDC: the frustum view (also 3D -> 3D)
-			const frustumKind = state.kind === 'clip-space' || state.kind === 'ndc';
+			// camera -> clip, clip -> NDC and NDC -> screen: the frustum view
+			const screenKind = state.kind === 'screen';
+			const frustumKind = state.kind === 'clip-space' || state.kind === 'ndc' || screenKind;
+			const values = state.values['clip-space'] as Vec3 | undefined;
+			// NDC -> screen starts where clip -> NDC ends: everything through P (divided by w,
+			// as the GPU does) -- NDC with near at -1 -- then through W(t)
+			const lens = screenKind && values ? clipPerspective(values) : identity();
+			const drawM = multiply(m, lens); // what camera space is drawn through
 			// local -> world and world -> camera
 			const spaces3d = kindById(state.kind).group === '3d-3d' && !frustumKind;
 			// the pipeline so far decides what M(t) is applied to: the transformations and
@@ -573,8 +618,8 @@
 					: flattening
 						? PROJECTION_MATRIX
 						: identity();
-			const world = viewing || projecting ? multiply(m, before) : identity();
-			place(cube, multiply(m, object));
+			const world = viewing || projecting ? multiply(drawM, before) : identity();
+			place(cube, multiply(drawM, object));
 			place(worldAxes, world);
 			place(companion, multiply(world, COMPANION_MATRIX));
 			if (viewing) place(viewCamera, multiply(m, cameraMatrix(look)));
@@ -582,6 +627,7 @@
 			clearGroup(helpers);
 			const moved = !flat(m).every((v, k) => v === IDENTITY[k]);
 			addProjectionHelpers();
+			if (screenKind) addScreenHelpers(m);
 			if (viewing) addLookLine(m, look);
 			localAxes.visible = worldAxes.visible = spaces3d;
 			companion.visible = spaces3d || projecting;
@@ -591,14 +637,14 @@
 
 			// camera -> clip: the camera's axes at the eye (fading out while the eye goes to
 			// infinity), the frustum, inside bright / outside grey, the corner picture
-			const values = state.values['clip-space'] as Vec3 | undefined;
-			clipPlanes = projecting && values ? insidePlanes(values, m) : null;
+			clipPlanes = projecting && values ? insidePlanes(values, drawM) : null;
 			for (const box of [cube, companion]) setClipping(box, clipPlanes);
-			updateHidden(m, projecting ? values : undefined, clipPlanes);
-			inset.visible = state.kind === 'ndc' && !!values; // the picture: after the divide
+			updateHidden(drawM, projecting ? values : undefined, clipPlanes);
+			// the picture: after the divide (NDC and the screen)
+			inset.visible = (state.kind === 'ndc' || screenKind) && !!values;
 			if (projecting && values) {
 				const companionStart = multiply(before, COMPANION_MATRIX);
-				addClipHelpers(m, values, companionStart, moved);
+				addClipHelpers(drawM, values, companionStart, moved, lens);
 				// the camera is its frustum here: only its axes at the eye, no separate body
 				place(viewCamera, identity());
 				viewCamera.visible = shownT() < CAMERA_FADE_END;
@@ -615,8 +661,9 @@
 			helpers.add(dot(end));
 			if (!moved) return; // unchanged: nothing to compare
 
-			// where the cube started: the origin, its world place, or its place in camera space
-			helpers.add(ghostBox(object));
+			// where the cube started: the origin, its world place, its place in camera space, or
+			// in NDC (the screen step)
+			helpers.add(ghostBox(multiply(lens, object)));
 			if (spaces3d) helpers.add(ghostAxes(object, LOCAL_AXES)); // and its axes, greyed
 			if (viewing) addViewGhosts(look);
 			if (end.distanceToSquared(start) === 0) return; // this point stays (e.g. a factor of 1)
@@ -631,6 +678,7 @@
 			KIND.subscribe((id) => ((state.kind = id), update())),
 			POINT.subscribe((p) => ((state.point = p), update())),
 			CAMERA_POINT.subscribe((p) => ((state.cameraPoint = p), update())),
+			NDC_POINT.subscribe((p) => ((state.ndcPoint = p), update())),
 			STAGE.subscribe((t) => ((state.t = t), update())),
 			theme.themeStore.subscribe(() => applyThemeColors(scene))
 		];

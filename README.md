@@ -12,7 +12,7 @@
     <img alt="SvelteKit 2" src="https://img.shields.io/badge/SvelteKit-2-orange?logo=svelte&logoColor=white" />
     <img alt="Svelte 5" src="https://img.shields.io/badge/Svelte-5-orange?logo=svelte&logoColor=white" />
     <img alt="Three.js" src="https://img.shields.io/badge/Three.js-0.180-black?logo=three.js&logoColor=white" />
-    <img alt="Version" src="https://img.shields.io/badge/Version-0.37.0-blue" />
+    <img alt="Version" src="https://img.shields.io/badge/Version-0.39.0-blue" />
     <img alt="Project Start" src="https://img.shields.io/badge/project_start-05_Jan_2025-green" />
     <img alt="Last Update" src="https://img.shields.io/github/last-commit/kutaycoskuner/immersion/dev" />
 </p>
@@ -83,7 +83,7 @@ More in [development](documentation/development.md): deployment, version bar, ho
 - [Vectors page](documentation/vectors-page.md): dot and cross product, the Controls pane, what the viewport draws, changing the texts
 - [Transformations page](documentation/transformations-page.md): translation, scaling and rotation, the switch, editable matrices, the stage bar, how M(t) works, adding a transformation
 - [Viewport gizmo](documentation/viewport-gizmo.md): axis views, drag orbit, keys, orthographic switch, adding it to a scene
-- [Spaces page](documentation/spaces-page.md): the steps between coordinate spaces -- 3D → 3D (local → world, the model matrix; world → camera, the view matrix; camera → clip, the matrix P and the clip test; clip → NDC, the divide by w squeezing the frustum into the cube) and 3D → 2D (orthographic and perspective projection, the divide by w)
+- [Spaces page](documentation/spaces-page.md): the steps between coordinate spaces -- 3D → 3D (local → world, the model matrix; world → camera, the view matrix; camera → clip, the matrix P and the clip test; clip → NDC, the divide by w squeezing the frustum into the cube; NDC → screen, the viewport transform to pixels and depth) and 3D → 2D (orthographic and perspective projection, the divide by w); each step names the space it starts and ends in
 - [Origami page](documentation/origami-page.md): folding a flat sheet step by step, the model file format (points, faces, folds), drag and drop, adding a model
 - [Unfolding cube page](documentation/unfolding-page.md): use, toolbar, how the cube's hinges fold, the base for origami
 - [Page layout](documentation/page-layout.md): framed areas, the draggable split, descriptions as data with KaTeX, fit to width, matrices with inputs
@@ -95,7 +95,7 @@ The top-left links switch between the pages; the bottom-left bar links to this r
 
 - **vectors** (`/`): two vectors and a step by step description of their dot or cross product, with the live values ([more](documentation/vectors-page.md))
 - **transformations** (`/transformations`): a cube transformed by a matrix you type in, translation, scaling or rotation (Euler angles), with a 0..1 bar for the stage; each has its own link: `/transformations/translation`, `/scaling`, `/rotation` ([more](documentation/transformations-page.md))
-- **spaces** (`/spaces`): the steps between coordinate spaces under the categories 3D → 3D (local → world: position, rotation, scale make the model matrix; local and world axes in the viewport; world → camera: a camera typed as eye and target makes the view matrix by lookAt, the world moves until the camera is at the origin; camera → clip: a perspective camera's frustum with fov, near, far, the clip test; clip → NDC: the divide by w squeezes the frustum into the cube, depth kept) and 3D → 2D (orthographic and perspective projection, a transformation that cannot be undone); same panel and stage bar as the transformations page ([more](documentation/spaces-page.md))
+- **spaces** (`/spaces`): the steps between coordinate spaces under the categories 3D → 3D (local → world: position, rotation, scale make the model matrix; local and world axes in the viewport; world → camera: a camera typed as eye and target makes the view matrix by lookAt, the world moves until the camera is at the origin; camera → clip: a perspective camera's frustum with fov, near, far, the clip test; clip → NDC: the divide by w squeezes the frustum into the cube, depth kept; NDC → screen: width and height in pixels, the cube stretches onto the pixel grid, the point's pixel and depth) and 3D → 2D (orthographic and perspective projection, a transformation that cannot be undone); each step says from which space to which; same panel and stage bar as the transformations page ([more](documentation/spaces-page.md))
 - **unfolding cube** (`/unfolding`): a cube that turns by itself after 4 s without input, stops when you move, unfolds into its flat net on a click; face names and Blender-style colours as toggles; the reference for the coming origami page ([more](documentation/unfolding-page.md))
 - **origami** (`/origami`) (not linked in the navigation for now): a flat sheet folded into a finished piece, step by step with a bar and play; models are JSON files, bundled ones with their own link (`/origami/dodecahedron`, `/origami/cube`) or dropped on the page ([more](documentation/origami-page.md))
 - **display model** (`/import_gltf`): a lit scene for a model loaded in the settings overlay
@@ -132,7 +132,9 @@ The top-left links switch between the pages; the bottom-left bar links to this r
 - [x] spaces page: categories 3D → 3D (local → world) and 3D → 2D (orthographic, perspective with the divide by w)
 - [x] spaces: world → camera (view matrix, lookAt)
 - [x] spaces: camera → clip (frustum, clip test) and clip → NDC (the divide by w) under 3D → 3D: depth is kept
-- [ ] spaces: clip → NDC, 2D → 2D (viewport)
+- [x] spaces: NDC → screen under 3D → 3D (viewport transform, pixel grid, depth 0..1: still 3D); each step names its start and end space
+- [ ] spaces: tangent space
+- [ ] spaces: rasterization and the depth test
 - [x] hand gizmo model: simple low-poly right hand, flat colours with one outline, fingers along the axes in the axis colours
 - [x] gizmo: hand button (hand instead of the axes), R / L for right- and left-handed axes
 - [ ] steps between the vectors: normalize, then move from vector 1 to vector 2

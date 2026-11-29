@@ -2,7 +2,7 @@
 	// -----------------------------------------------------------------------------------------
 	//   author          : Kutay Coskuner
 	//   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)
-	//   last update     : 2026-11-22
+	//   last update     : 2026-11-28
 	//   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 	//                     Check outputs before relying on them.
 	// -----------------------------------------------------------------------------------------
@@ -29,17 +29,20 @@
 	import PerspectiveDescription from '$lib/components/PerspectiveDescription.svelte';
 	import ClipSpaceDescription from '$lib/components/ClipSpaceDescription.svelte';
 	import NdcDescription from '$lib/components/NdcDescription.svelte';
+	import ScreenDescription from '$lib/components/ScreenDescription.svelte';
 	import TransformScene from '$lib/components/TransformScene.svelte';
 	import {
 		CAMERA_POINT,
 		KIND,
 		LOOK,
 		CLIP_FRUSTUM,
+		NDC_POINT,
 		PERSPECTIVE,
 		PLACEMENT,
 		POINT,
 		ROTATION,
 		SCALE,
+		SCREEN,
 		STAGE,
 		TRANSLATION,
 		type KindId
@@ -147,6 +150,8 @@
 							<ClipSpaceDescription frustum={$CLIP_FRUSTUM} point={$CAMERA_POINT} />
 						{:else if kind.id === 'ndc'}
 							<NdcDescription frustum={$CLIP_FRUSTUM} point={$CAMERA_POINT} t={$STAGE} />
+						{:else if kind.id === 'screen'}
+							<ScreenDescription size={$SCREEN} point={$NDC_POINT} t={$STAGE} />
 						{:else}
 							<TranslationDescription offset={$TRANSLATION} point={$POINT} t={$STAGE} />
 						{/if}

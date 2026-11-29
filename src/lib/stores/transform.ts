@@ -1,7 +1,7 @@
 // -----------------------------------------------------------------------------------------
 //   author          : Kutay Coskuner
 //   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)
-//   last update     : 2026-11-25
+//   last update     : 2026-11-28
 //   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 //                     Check outputs before relying on them.
 // -----------------------------------------------------------------------------------------
@@ -24,6 +24,7 @@ export type KindId =
 	| 'orthographic'
 	| 'clip-space'
 	| 'ndc'
+	| 'screen'
 	| 'perspective';
 export const KIND = writable<KindId>('translation');
 
@@ -60,6 +61,12 @@ export const CLIP_HIDDEN = [
 // camera -> clip's point, typed in camera space (in front of the eye: z < 0) -- its own
 // store, because the other kinds' point (POINT) is local or world and starts behind it
 export const CAMERA_POINT = writable<Vec3>({ x: 1, y: 0.5, z: -6 });
+// NDC -> screen: the screen's size in pixels, x = width, y = height (z unused). A small,
+// square screen, so each pixel can be seen and the picture keeps the frustum's aspect 1
+export const SCREEN = writable<Vec3>({ x: 8, y: 8, z: 0 });
+// NDC -> screen's point, typed in NDC (inside the cube -1..1): about where camera -> clip's
+// point lands after the divide
+export const NDC_POINT = writable<Vec3>({ x: 0.3, y: 0.15, z: 0.8 });
 // local -> world: the object's placement, typed in three rows; PLACEMENT puts them together.
 // The cube is 2 high in local space (corners at +-1), so at position y = scale y its bottom
 // rests on the ground (the xz plane) once it is placed (t = 1). Both boxes start unscaled (1):
