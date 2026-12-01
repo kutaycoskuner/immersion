@@ -2,7 +2,7 @@
 	// -----------------------------------------------------------------------------------------
 	//   author          : Kutay Coskuner
 	//   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)
-	//   last update     : 2026-11-20
+	//   last update     : 2026-12-01
 	//   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 	//                     Check outputs before relying on them.
 	// -----------------------------------------------------------------------------------------
@@ -71,7 +71,8 @@
 		scene.remove(net.root);
 		net.root.traverse((obj) => {
 			(obj as THREE.Mesh).geometry?.dispose();
-			if (obj instanceof THREE.LineLoop) (obj.material as THREE.Material).dispose();
+			// the outlines and crease lines own their materials (the faces' come from here)
+			if (obj instanceof THREE.Line) (obj.material as THREE.Material).dispose();
 		});
 		for (const pair of Object.values(materials)) {
 			pair.front.dispose();

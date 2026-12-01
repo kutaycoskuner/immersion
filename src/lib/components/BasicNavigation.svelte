@@ -2,14 +2,14 @@
 	// -----------------------------------------------------------------------------------------
 	//   author          : Kutay Coskuner
 	//   ai-contributors : unknown (before 2026-11-21), Claude Opus 5.5 (claude-opus-5-5)
-	//   last update     : 2026-11-21
+	//   last update     : 2026-12-01
 	//   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 	//                     Check outputs before relying on them.
 	// -----------------------------------------------------------------------------------------
 	// The top navigation of every app page (from src/routes/(app)/+layout.svelte), as a data
 	// list: one entry per page. `active: false` shows a page as plain, dimmed text with a
 	// "later" tooltip instead of a link -- the page itself still exists at its address, it is
-	// only not offered while the work focuses elsewhere (origami for now).
+	// only not offered while the work focuses elsewhere (none for now).
 	import { base } from '$app/paths';
 
 	const PAGES = [
@@ -17,7 +17,7 @@
 		{ path: 'transformations', label: 'transformations', active: true },
 		{ path: 'spaces', label: 'spaces', active: true },
 		{ path: 'unfolding', label: 'unfolding cube', active: true },
-		{ path: 'origami', label: 'origami', active: false },
+		{ path: 'origami', label: 'origami', active: true },
 		{ path: 'import_gltf', label: 'display model', active: true },
 		{ path: 'keyframe', label: 'motion animation', active: true },
 		{ path: 'pixel', label: 'pixel shader', active: true }

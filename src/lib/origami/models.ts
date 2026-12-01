@@ -1,7 +1,7 @@
 // -----------------------------------------------------------------------------------------
 //   author          : Kutay Coskuner
 //   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)
-//   last update     : 2026-11-20
+//   last update     : 2026-12-01
 //   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 //                     Check outputs before relying on them.
 // -----------------------------------------------------------------------------------------
@@ -16,7 +16,8 @@ const files = import.meta.glob('/static/origami/*.json', {
 	import: 'default'
 }) as Record<string, unknown>;
 
-const ORDER = ['dodecahedron', 'cube']; // the rest follow alphabetically
+// easy to hard; the first is also the page's default (/origami); the rest follow alphabetically
+const ORDER = ['cube', 'dodecahedron', 'plane'];
 
 export interface BundledModel {
 	id: string;
@@ -35,7 +36,7 @@ export const MODELS: BundledModel[] = Object.entries(files)
 	.map(([path, data]) => ({ id: idOf(path), data }))
 	.sort((a, b) => rank(a.id) - rank(b.id) || a.id.localeCompare(b.id));
 
-export const DEFAULT_MODEL = MODELS[0]?.id ?? 'dodecahedron';
+export const DEFAULT_MODEL = MODELS[0]?.id ?? 'cube';
 
 export function bundledModel(id: string): BundledModel | undefined {
 	return MODELS.find((m) => m.id === id);

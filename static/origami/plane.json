@@ -1,0 +1,97 @@
+{
+	"format": "immersion-fold",
+	"version": 2,
+	"name": "paper plane (dart)",
+	"unit": "sheet 2 wide, 1 + sqrt 2 high; nose at the top centre",
+	"points": { "N": [0, 2.414214], "C0": [0, 0], "L0": [-1, 2.414214], "R0": [1, 2.414214], "La": [-1, 2], "Ra": [1, 2], "Lb": [-1, 1.414214], "Rb": [1, 1.414214], "BL": [-1, 0], "BR": [1, 0] },
+	"faces": {
+		"body-left": { "points": ["C0", "N", "BL"], "base": true },
+		"body-right": { "points": ["BR", "N", "C0"] },
+		"side-left": { "points": ["N", "Lb", "BL"] },
+		"side-right": { "points": ["BR", "Rb", "N"] },
+		"flap-left": { "points": ["N", "La", "Lb"] },
+		"flap-right": { "points": ["Rb", "Ra", "N"] },
+		"tip-left": { "points": ["N", "L0", "La"] },
+		"tip-right": { "points": ["Ra", "R0", "N"] }
+	},
+	"folds": [
+		{ "id": "corner-left", "line": ["N", "Lb"], "fixed": "side-left", "moving": "flap-left", "direction": "valley", "angle": 180, "type": "flat" },
+		{ "id": "edge-left", "line": ["N", "BL"], "fixed": "body-left", "moving": "side-left", "direction": "valley", "angle": 180, "type": "flat", "layers": 2 },
+		{ "id": "tip-left", "line": ["N", "La"], "fixed": "flap-left", "moving": "tip-left", "direction": "mountain", "angle": 180, "type": "flat", "layers": 0 },
+		{ "id": "corner-right", "line": ["N", "Rb"], "fixed": "side-right", "moving": "flap-right", "direction": "valley", "angle": 180, "type": "flat" },
+		{ "id": "edge-right", "line": ["N", "BR"], "fixed": "body-right", "moving": "side-right", "direction": "valley", "angle": 180, "type": "flat", "layers": 2 },
+		{ "id": "tip-right", "line": ["N", "Ra"], "fixed": "flap-right", "moving": "tip-right", "direction": "mountain", "angle": 180, "type": "flat", "layers": 0 },
+		{ "id": "half", "line": ["N", "C0"], "fixed": "body-left", "moving": "body-right", "direction": "mountain", "angle": 180, "type": "flat" }
+	],
+	"steps": [
+		{
+			"label": "crease the centre line: fold in half and open again -- the reference for the next folds",
+			"actions": [
+				{ "do": "crease", "folds": ["half"] }
+			]
+		},
+		{
+			"label": "fold the two top corners to the centre crease",
+			"actions": [
+				{ "do": "fold", "folds": ["corner-left", "corner-right"] }
+			]
+		},
+		{
+			"label": "fold the slanted edges to the centre crease again (through the flaps)",
+			"actions": [
+				{ "do": "fold", "folds": ["edge-left", "edge-right", "tip-left", "tip-right"] }
+			]
+		},
+		{
+			"label": "turn the paper over",
+			"actions": [
+				{ "do": "flip", "axis": "y" }
+			]
+		},
+		{
+			"label": "fold in half along the centre crease, the flaps outside",
+			"actions": [
+				{ "do": "fold", "folds": ["half"] }
+			]
+		},
+		{
+			"label": "stand it on its keel",
+			"actions": [
+				{
+					"do": "place",
+					"turn": { "x": 0, "y": -90, "z": 0 },
+					"lift": 0
+				}
+			]
+		},
+		{
+			"label": "fold the wings out: each top edge onto the keel edge, from the nose",
+			"actions": [
+				{
+					"do": "fold-through",
+					"id": "wing-left",
+					"line": [
+						[0, 2.414214],
+						[-0.480217, 0]
+					],
+					"moves": [-0.9, 0.05],
+					"angle": 90,
+					"direction": "valley",
+					"through": ["body-left", "side-left", "flap-left", "tip-left"]
+				},
+				{
+					"do": "fold-through",
+					"id": "wing-right",
+					"line": [
+						[0, 2.414214],
+						[-0.480217, 0]
+					],
+					"moves": [-0.9, 0.05],
+					"angle": 90,
+					"direction": "mountain",
+					"through": ["body-right", "side-right", "flap-right", "tip-right"]
+				}
+			]
+		}
+	]
+}

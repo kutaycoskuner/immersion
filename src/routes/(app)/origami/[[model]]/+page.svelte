@@ -2,7 +2,7 @@
 	// -----------------------------------------------------------------------------------------
 	//   author          : Kutay Coskuner
 	//   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)
-	//   last update     : 2026-11-20
+	//   last update     : 2026-12-01
 	//   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 	//                     Check outputs before relying on them.
 	// -----------------------------------------------------------------------------------------
@@ -12,11 +12,15 @@
 	//     model file can be dropped anywhere on the page
 	//   - bottom left: the toolbar (face names, colours), as on the unfolding cube page
 	//   - bottom centre: the step bar -- "▶ step" plays the next step and stops there, the
-	//     buttons 0..n jump to a step, the bar (a tick per step, snapping onto a step close
-	//     by) goes from 0 (flat) to n (finished); the current step's label
+	//     buttons 0..n go to a step, the progress line (a tick per step) shows where the fold
+	//     is and goes to the step nearest a click; the current step's label. Nothing is set
+	//     by dragging: every change of step is played as an animation (forwards or back,
+	//     through the steps in between), so a fold is never left half way between steps
 	// A dropped .json file is checked (parseFoldModel) and shown instead of the bundled model;
-	// a broken one lists its problems. Format: documentation/origami-page.md.
-	import { onMount } from 'svelte';
+	// a broken one lists its problems. A file of an older format version is brought up to the
+	// current one first (foldVersions.ts); a note under the model links says so. Format:
+	// documentation/origami-page.md.
+	import { onMount, untrack } from 'svelte';
 	import { base } from '$app/paths';
 	import OrigamiScene from '$lib/components/OrigamiScene.svelte';
 	import ToolBar, { type Tool } from '$lib/components/ToolBar.svelte';
@@ -28,12 +32,14 @@
 	let { data } = $props();
 
 	const PLAY_SECONDS_PER_STEP = 1.5;
+	const JUMP_SECONDS = 3; // the longest a jump over several steps takes
 
 	let labels = $state(true);
 	let colors = $state(true);
-	let progress = $state(0);
-	let playing = $state(false);
-	let dropped = $state<{ file: string; model: FoldModel }>();
+	let progress = $state(0); // where the fold is drawn: 0 flat .. steps finished
+	let target = $state(0); // the step it is going to; progress follows it, animated
+	const playing = $derived(progress !== target);
+	let dropped = $state<{ file: string; model: FoldModel; from: number; notes: string[] }>();
 	let problems = $state<{ file: string; errors: string[] }>();
 	let dragging = $state(false);
 
@@ -44,7 +50,7 @@
 	const stepText = $derived.by(() => {
 		if (!model) return '';
 		if (progress <= 0) return 'flat sheet';
-		const label = model.steps?.find((s) => s.step === stepNow)?.label;
+		const label = model.steps[stepNow - 1]?.label;
 		const done = progress >= steps ? ' · finished' : '';
 		return `step ${stepNow} of ${steps}${label ? ` · ${label}` : ''}${done}`;
 	});
@@ -54,8 +60,14 @@
 		void data.id;
 		dropped = undefined;
 		problems = undefined;
-		progress = 0;
-		playing = false;
+		progress = target = 0;
+	});
+
+	// face names help on a solid (each face is one wall); on paper folded flat the pieces are
+	// cut and stacked, and their names only overlap -- so a model with flat folds starts
+	// without them (the toolbar still turns them on)
+	$effect(() => {
+		if (model) labels = !model.folds.some((f) => f.type === 'flat');
 	});
 
 	const tools = $derived<Tool[]>([
@@ -75,34 +87,43 @@
 		}
 	]);
 
-	// play: one step at a time -- from where the bar is to the next step, then it stops
-	// (at the end it starts over from the flat sheet)
-	let playTarget = 0;
-	function togglePlay() {
-		if (playing) return void (playing = false);
-		if (progress >= steps) progress = 0;
-		playTarget = Math.min(steps, Math.floor(progress + SNAP) + 1);
-		playing = true;
+	/** Goes to step k, animated from where the fold is now (a new goal while moving turns
+	 *  it around from there). */
+	function goTo(k: number) {
+		target = Math.min(steps, Math.max(0, Math.round(k)));
 	}
+
+	// play: one step at a time -- to the next step, then it stops; at the end it starts over
+	// from the flat sheet. Pressed while moving: it stops where it is (pause)
+	function togglePlay() {
+		if (playing) return void (target = progress);
+		if (progress >= steps) progress = target = 0;
+		goTo(Math.floor(progress) + 1);
+	}
+
+	// progress moves to target: a step takes PLAY_SECONDS_PER_STEP, a jump over several steps
+	// at most JUMP_SECONDS, always through the steps in between, in their order
 	$effect(() => {
-		if (!playing) return;
+		const goal = target;
+		const start = untrack(() => progress);
+		if (start === goal) return;
+		const speed = Math.max(1 / PLAY_SECONDS_PER_STEP, Math.abs(goal - start) / JUMP_SECONDS);
 		let last = performance.now();
 		let frame = requestAnimationFrame(function tick(now) {
-			progress = Math.min(playTarget, progress + (now - last) / 1000 / PLAY_SECONDS_PER_STEP);
+			const by = (speed * (now - last)) / 1000;
 			last = now;
-			if (progress >= playTarget) playing = false;
-			else frame = requestAnimationFrame(tick);
+			progress = goal > progress ? Math.min(goal, progress + by) : Math.max(goal, progress - by);
+			if (progress !== goal) frame = requestAnimationFrame(tick);
 		});
 		return () => cancelAnimationFrame(frame);
 	});
 
-	// the bar snaps onto a step when it comes close, so a step is reached exactly (every
-	// fold of it finished, the next not started yet)
-	const SNAP = 0.06;
-	function setFromBar(value: number) {
-		playing = false;
-		const nearest = Math.round(value);
-		progress = Math.abs(value - nearest) < SNAP ? nearest : value;
+	/** A click on the progress line: the step nearest to it. */
+	function onLineClick(event: MouseEvent) {
+		const line = (event.currentTarget as HTMLElement).querySelector('.line')!;
+		const rect = line.getBoundingClientRect();
+		const share = (event.clientX - rect.left) / Math.max(1, rect.width);
+		goTo(share * steps);
 	}
 	const stops = $derived(Array.from({ length: steps + 1 }, (_, k) => k));
 
@@ -129,9 +150,8 @@
 			return;
 		}
 		problems = undefined;
-		dropped = { file: file.name, model: result.model };
-		progress = 0;
-		playing = false;
+		dropped = { file: file.name, model: result.model, from: result.from, notes: result.notes };
+		progress = target = 0;
 	}
 
 	onMount(() => {
@@ -166,6 +186,11 @@
 				{#if dropped}<span class="pixel-button selected" title="dropped file">{dropped.file}</span
 					>{/if}
 				<span class="hint">or drop a model file (.json) on the page</span>
+				{#if dropped?.notes.length}
+					<span class="hint upgraded" title={dropped.notes.join('\n')}>
+						version {dropped.from} file, read as version {model.version}
+					</span>
+				{/if}
 			</nav>
 
 			<ToolBar {tools} label="sheet display" />
@@ -184,32 +209,27 @@
 					{#each stops as k (k)}
 						<button
 							class="pixel-button stop"
-							class:selected={progress === k}
+							class:selected={target === k}
 							title={k === 0
 								? 'flat sheet'
-								: (model.steps?.find((s) => s.step === k)?.label ?? `step ${k}`)}
-							onclick={() => {
-								playing = false;
-								progress = k;
-							}}
+								: (model.steps[k - 1]?.label ?? `step ${k}`)}
+							onclick={() => goTo(k)}
 						>
 							{k}
 						</button>
 					{/each}
 				</div>
-				<!-- the bar with a tick at every step; it snaps onto a step close by -->
-				<div class="track" style="--steps: {steps}">
-					<input
-						type="range"
-						min="0"
-						max={steps}
-						step="0.01"
-						value={progress}
-						aria-label="fold progress, 0 flat to {steps} finished"
-						aria-valuetext={stepText}
-						oninput={(e) => setFromBar(Number(e.currentTarget.value))}
-					/>
-				</div>
+				<!-- the progress line with a tick at every step: shows where the fold is, a click
+				     goes to the nearest step (played); no dragging -->
+				<button
+					class="track"
+					style="--steps: {steps}; --done: {progress / steps}"
+					onclick={onLineClick}
+					aria-label="fold progress: {stepText}; click to go to the nearest step"
+					title="click to go to the nearest step"
+				>
+					<span class="line"><span class="fill"></span><span class="thumb"></span></span>
+				</button>
 				<span class="step-text">{stepText}</span>
 			</div>
 		</OrigamiScene>
@@ -261,18 +281,23 @@
 	.step-bar {
 		position: absolute;
 		left: 50%;
-		bottom: 1rem;
+		bottom: 2.8rem; /* above the bottom-left bar's version line */
 		transform: translateX(-50%);
 		z-index: 10;
-		width: min(52rem, calc(100% - 20rem)); /* clear of the bottom-left bar and the gizmo */
+		width: min(52rem, calc(100% - 20rem)); /* clear of the toolbar and the gizmo */
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
 		--track: color-mix(in srgb, currentColor 25%, transparent);
 	}
+	/* the step's label on its own line above the bar: its length changes with every step,
+	   and beside the line it would resize the line (its ticks would move under the cursor) */
 	.step-text {
-		flex: 0 1 auto;
-		min-width: 0;
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: calc(100% + 0.4rem);
+		text-align: center;
 		font-size: 0.8rem;
 		opacity: 0.85;
 		white-space: nowrap;
@@ -280,7 +305,6 @@
 		text-overflow: ellipsis;
 	}
 
-	/* the bar: a thin 1 px track and a square thumb, as on the transformations page */
 	.stops {
 		display: flex;
 		gap: 2px;
@@ -289,9 +313,11 @@
 		padding: 0.25rem 0.5rem;
 	}
 
-	/* the bar's box: a short tick at every step (the thumb's centre travels between half a
+	/* the line's box: a short tick at every step (the thumb's centre travels between half a
 	   thumb from each end, so the ticks do too); the last tick is drawn separately */
 	.track {
+		all: unset;
+		box-sizing: border-box;
 		position: relative;
 		flex: 1 1 8rem;
 		min-width: 6rem;
@@ -323,42 +349,39 @@
 		background: currentColor;
 	}
 
-	input[type='range'] {
-		flex: 1 1 auto;
-		width: 100%;
-		margin: 0;
-		height: 1.2rem;
-		background: transparent;
-		appearance: none;
-		-webkit-appearance: none;
+	/* the line: a thin 1 px track, the part done in full colour, a square thumb at the fold */
+	.track {
 		cursor: pointer;
+		height: 1.2rem;
 	}
-	input[type='range']::-webkit-slider-runnable-track {
+	.line {
+		position: absolute;
+		left: 0.35rem;
+		right: 0.35rem;
+		top: 50%;
 		height: 1px;
 		background: var(--track);
 	}
-	input[type='range']::-moz-range-track {
+	.fill {
+		position: absolute;
+		left: 0;
+		top: 0;
 		height: 1px;
-		background: var(--track);
-	}
-	input[type='range']::-moz-range-progress {
-		height: 1px;
+		width: calc(var(--done) * 100%);
 		background: currentColor;
 	}
-	input[type='range']::-webkit-slider-thumb {
-		-webkit-appearance: none;
+	.thumb {
+		position: absolute;
+		top: 0;
+		left: calc(var(--done) * 100%);
 		width: 0.7rem;
 		height: 0.7rem;
-		margin-top: calc(-0.35rem + 0.5px);
-		border-radius: 0;
+		transform: translate(-50%, -50%);
 		background: currentColor;
 	}
-	input[type='range']::-moz-range-thumb {
-		width: 0.7rem;
-		height: 0.7rem;
-		border: none;
-		border-radius: 0;
-		background: currentColor;
+	.track:focus-visible {
+		outline: 1px dashed currentColor;
+		outline-offset: 2px;
 	}
 
 	/* square, 1 px, like imge's pixel buttons */
