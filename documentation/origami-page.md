@@ -118,6 +118,8 @@ Tests: `foldModel.spec.ts` (both models load, lie flat at 0, close when finished
 
 ## Adding a model
 
+How to design one -- the rules, the conventions, how to compute the numbers, a checklist -- is in [origami-model-guide.md](origami-model-guide.md), written so a language model can follow it; the site serves it as `/llms.txt` (self-contained, links absolute: one link is enough for a language model).
+
 1. write `static/origami/<id>.json` (or drop it on the page first to see the problems)
 2. it appears in the list and gets its link `/origami/<id>`; add it to `ORDER` in `models.ts` (easy to hard: cube, dodecahedron, plane; the first is also plain `/origami`) to place it in the list
 3. add it to the tests in `foldModel.spec.ts` with its number of corners (closing, every face on its own place, no collisions)

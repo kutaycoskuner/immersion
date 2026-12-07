@@ -12,7 +12,7 @@
     <img alt="SvelteKit 2" src="https://img.shields.io/badge/SvelteKit-2-orange?logo=svelte&logoColor=white" />
     <img alt="Svelte 5" src="https://img.shields.io/badge/Svelte-5-orange?logo=svelte&logoColor=white" />
     <img alt="Three.js" src="https://img.shields.io/badge/Three.js-0.180-black?logo=three.js&logoColor=white" />
-    <img alt="Version" src="https://img.shields.io/badge/Version-0.40.0-blue" />
+    <img alt="Version" src="https://img.shields.io/badge/Version-0.41.0-blue" />
     <img alt="Project Start" src="https://img.shields.io/badge/project_start-05_Jan_2025-green" />
     <img alt="Last Update" src="https://img.shields.io/github/last-commit/kutaycoskuner/immersion/dev" />
 </p>
@@ -85,6 +85,7 @@ More in [development](documentation/development.md): deployment, version bar, ho
 - [Viewport gizmo](documentation/viewport-gizmo.md): axis views, drag orbit, keys, orthographic switch, adding it to a scene
 - [Spaces page](documentation/spaces-page.md): the steps between coordinate spaces -- 3D → 3D (local → world, the model matrix; world → camera, the view matrix; camera → clip, the matrix P and the clip test; clip → NDC, the divide by w squeezing the frustum into the cube; NDC → screen, the viewport transform to pixels and depth) and 3D → 2D (orthographic and perspective projection, the divide by w); each step names the space it starts and ends in
 - [Origami page](documentation/origami-page.md): folding a flat sheet step by step, the model file format (points, faces, folds, steps of fold / crease / flip / place actions) and its versions, drag and drop, adding a model
+- [Writing an origami model](documentation/origami-model-guide.md): a guide for LLMs (and people) making new fold models -- the file's fields and rules, solids and paper, fold-through, computing the numbers, checking the result; also served as [llms.txt](https://kutaycoskuner.github.io/immersion/llms.txt), self-contained, to give a language model as one link
 - [Unfolding cube page](documentation/unfolding-page.md): use, toolbar, how the cube's hinges fold, the base for origami
 - [Page layout](documentation/page-layout.md): framed areas, the draggable split, descriptions as data with KaTeX, fit to width, matrices with inputs
 - [Development](documentation/development.md): commands, paths and deployment, version and last update, scene lifecycle, shared state

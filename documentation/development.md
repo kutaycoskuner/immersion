@@ -23,6 +23,7 @@ The bottom-left bar shows `v<version> · last update <build date>`. The version 
 ## Pages and scenes
 
 - pages are in `src/routes/(app)/`; their layout (`+layout.svelte`) adds the top navigation (`BasicNavigation.svelte`), the bottom-left bar (`IconButtons.svelte`) and the settings overlay (Esc, `SettingsOverlay.svelte`)
+- `/llms.txt` (`src/routes/llms.txt/+server.ts`, prerendered into `build/llms.txt`): plain text for a language model given only that link -- the origami model guide (`documentation/origami-model-guide.md`, read at build time, the one source) framed by `src/lib/llmsText.ts`, which makes every link absolute; on the dev server it is `http://localhost:5173/llms.txt`
 - a new page also needs its entry in `PAGES` in `BasicNavigation.svelte`; `active: false` shows it dimmed, without a link (the page stays reachable at its address) -- origami is switched off like this for now
 - each 3d scene is a component that builds everything in `onMount` and frees it in the returned cleanup: animation loop (`cancelAnimationFrame`), listeners (named handlers, so they can be removed), store subscriptions, controls, gizmo, geometries and materials, renderer. Without this every visit to a page adds another render loop
 - scenes in framed areas (vectors, transformations) size themselves to their area with a `ResizeObserver`, not to the window
