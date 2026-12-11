@@ -11,6 +11,8 @@ uniform float uCameraFar;
 uniform vec2 uResolution;           // screen size
 uniform float uOutlineThickness;    // e.g., 1.0..3.0 pixels
 uniform float uOutlineStrength;     // intensity of the outline
+uniform vec3 uBackground;           // the page background, as the page has it (sRGB): where nothing is drawn
+uniform int uStage;                 // what to show: 0 final, 1 colour, 2 normals, 3 object depth, 4 scene depth, 5 outlines (src/lib/pixel/stages.ts)
 
 varying vec2 vUv;
 
@@ -157,6 +159,31 @@ void main() {
     // ------------------------------------------
     // Blend outline with original color
     // vec3 finalColor = mix(vec3(0.1), edgeColor, edge);
-    vec3 finalColor = mix(color.rgb, outlineColor, edge);
+    //      stages: one of the textures this pass reads, or the outline alone
+    // -------------------------------------------------------------
+    if (uStage == 1) {
+        gl_FragColor = vec4(color.rgb, 1.0);
+        return;
+    }
+    if (uStage == 2) {
+        gl_FragColor = vec4(texture2D(uTexNormal, vUv).rgb, 1.0);
+        return;
+    }
+    if (uStage == 3 || uStage == 4) {
+        float raw = uStage == 3 ? texture2D(uTexObjDepth, vUv).r : texture2D(uTexScrDepth, vUv).r;
+        float near = 1.0 - (linearizeDepth(raw) - uCameraNear) / (uCameraFar - uCameraNear);
+        gl_FragColor = vec4(vec3(near), 1.0);
+        return;
+    }
+    if (uStage == 5) {
+        gl_FragColor = vec4(mix(uBackground, outlineColor, edge), 1.0);
+        return;
+    }
+
+    // where nothing was drawn (depth at the far end) the page background, as the other pages
+    // show it: the colour target is linear and written here unconverted, so the scene's own
+    // background colour would come out far too dark (#121212 -> black)
+    vec3 base = texture2D(uTexScrDepth, vUv).r >= 1.0 ? uBackground : color.rgb;
+    vec3 finalColor = mix(base, outlineColor, edge);
     gl_FragColor = vec4(finalColor, 1.0);
 }

@@ -30,6 +30,21 @@ The wave page (`/wave`): a point of the complex plane moving with time, `z(t) = 
 - the planes reach past the curve's widest point (at least 1.5, whole units), so a spiral that widens stays on them; faint grid lines every unit; labels t (with 1 to 4), Im, Re
 - a formula that is not defined somewhere (e.g. `ln(abs(t - 2))`) breaks the curve there instead of drawing a jump
 
+## Notation
+
+The description explains every symbol it uses, one line each:
+
+| Symbol | Meaning |
+| --- | --- |
+| t | time: the axis to the right; the bar sets it |
+| i | the imaginary unit, i² = -1; multiplying by i turns an arrow a quarter turn (90°) to the left |
+| z = Re z + i Im z | a complex number: a point of the complex plane; Re z (real part) along the real axis, Im z (imaginary part) along the imaginary axis; z(t) is the point at time t |
+| \|z\| | the arrow's length, sqrt((Re z)² + (Im z)²) |
+| e | Euler's number, about 2.718; e^x the exponential; e^(iθ) = cos θ + i sin θ is the arrow of length 1 at the angle θ (Euler's formula) |
+| ω (omega) | the angular speed in radians per unit of time: the angle at time t is θ = ωt; one turn (2π, a full circle; π is half of one) takes 2π/ω |
+| a | the growth rate: e^(at) is the arrow's length at time t; grows for a > 0, shrinks for a < 0, stays 1 for a = 0 |
+| cos, sin | the two parts of an arrow of length 1 at an angle: cos along the real axis, sin along the imaginary axis |
+
 ## The description
 
 Euler's formula `e^((a+iω)t) = e^(at) (cos ωt + i sin ωt)`; the notation (t, i, z with Re z and Im z, |z|, e and e^(iθ), ω with one turn 2π/ω, a, cos and sin, each in a line); the three projections in their colours, the point and its projections at the bar's time (with |z|), the parameters' values with one turn's time 2π/ω, how to type your own, and what comes next (Fourier: turning arrows added tip to tail).

@@ -2,7 +2,7 @@
 	// -----------------------------------------------------------------------------------------
 	//   author          : Kutay Coskuner
 	//   ai-contributors : unknown (before 2026-11-21), Claude Opus 5.5 (claude-opus-5-5)
-	//   last update     : 2026-11-21
+	//   last update     : 2026-12-11
 	//   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 	//                     Check outputs before relying on them.
 	// -----------------------------------------------------------------------------------------
@@ -21,6 +21,7 @@
 	import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 	import { modelStore } from '../../store/model_store';
 	import { theme } from '$lib/ColorTheme.svelte';
+	import { cssHexColor } from '$lib/three/sceneHelpers';
 	import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 	let canvas: HTMLCanvasElement;
@@ -64,13 +65,11 @@
 		}
 	}
 
-	function updateSceneBackground(backgroundColor: string = '#ffffff') {
-		if (backgroundColor == '#ffffff') {
-			backgroundColor = adaptCSSColor(getCSSVariable('--bg'));
-		}
+	/** Scene background = the page background, as on every other page (sceneHelpers'
+	 *  applyThemeColors); called again when the theme changes. */
+	function updateSceneBackground() {
 		if (!scene) return;
-		// scene.background = new THREE.Color(backgroundColor);
-		scene.background = new THREE.Color('#363636');
+		scene.background = new THREE.Color(cssHexColor('--bg'));
 		updateGridColor(currentTheme);
 	}
 
@@ -135,18 +134,8 @@
 		scene = new THREE.Scene();
 		// scene.background = new THREE.Color(0xffffff);
 
-		// setting up color theme on init
-		// -------------------------------------------------------------------------------
-		const getCSSVariable = (variableName: string): string => {
-			if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-				return getComputedStyle(document.documentElement).getPropertyValue(variableName).trim();
-			}
-			console.warn('window or document not found, returning default value');
-			return ''; // Fallback for non-browser environments
-		};
-		let backgroundColor = getCSSVariable('--bg');
-		backgroundColor = adaptCSSColor(backgroundColor);
-		updateSceneBackground(backgroundColor);
+		// the page background, as on the other pages
+		updateSceneBackground();
 
 		// Set up the camera
 		// -------------------------------------------------------------------------------

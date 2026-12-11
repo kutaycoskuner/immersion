@@ -1,6 +1,6 @@
 # Page layout
 
-The building blocks of the framed pages (vectors, transformations), in the style of imge's matrix calculator panels.
+The building blocks of the framed pages (vectors, transformations, spaces, wave), in the style of imge's matrix calculator panels.
 
 ## Framed areas
 
