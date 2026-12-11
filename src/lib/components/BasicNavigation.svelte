@@ -18,6 +18,7 @@
 		{ path: 'spaces', label: 'spaces', active: true },
 		{ path: 'unfolding', label: 'unfolding cube', active: true },
 		{ path: 'origami', label: 'origami', active: true },
+		{ path: 'wave', label: 'wave', active: true },
 		{ path: 'import_gltf', label: 'display model', active: true },
 		{ path: 'keyframe', label: 'motion animation', active: true },
 		{ path: 'pixel', label: 'pixel shader', active: true }

@@ -12,7 +12,7 @@
     <img alt="SvelteKit 2" src="https://img.shields.io/badge/SvelteKit-2-orange?logo=svelte&logoColor=white" />
     <img alt="Svelte 5" src="https://img.shields.io/badge/Svelte-5-orange?logo=svelte&logoColor=white" />
     <img alt="Three.js" src="https://img.shields.io/badge/Three.js-0.180-black?logo=three.js&logoColor=white" />
-    <img alt="Version" src="https://img.shields.io/badge/Version-0.41.0-blue" />
+    <img alt="Version" src="https://img.shields.io/badge/Version-0.42.0-blue" />
     <img alt="Project Start" src="https://img.shields.io/badge/project_start-05_Jan_2025-green" />
     <img alt="Last Update" src="https://img.shields.io/github/last-commit/kutaycoskuner/immersion/dev" />
 </p>
@@ -86,6 +86,7 @@ More in [development](documentation/development.md): deployment, version bar, ho
 - [Spaces page](documentation/spaces-page.md): the steps between coordinate spaces -- 3D → 3D (local → world, the model matrix; world → camera, the view matrix; camera → clip, the matrix P and the clip test; clip → NDC, the divide by w squeezing the frustum into the cube; NDC → screen, the viewport transform to pixels and depth) and 3D → 2D (orthographic and perspective projection, the divide by w); each step names the space it starts and ends in
 - [Origami page](documentation/origami-page.md): folding a flat sheet step by step, the model file format (points, faces, folds, steps of fold / crease / flip / place actions) and its versions, drag and drop, adding a model
 - [Writing an origami model](documentation/origami-model-guide.md): a guide for LLMs (and people) making new fold models -- the file's fields and rules, solids and paper, fold-through, computing the numbers, checking the result; also served as [llms.txt](https://kutaycoskuner.github.io/immersion/llms.txt), self-contained, to give a language model as one link
+- [Wave page](documentation/wave-page.md): z(t) = Re(t) + i Im(t) along a time axis with its three projections (circle, cosine, sine); formulas typed as in the function plotter, parameters as sliders, presets, the base for Euler and Fourier
 - [Unfolding cube page](documentation/unfolding-page.md): use, toolbar, how the cube's hinges fold, the base for origami
 - [Page layout](documentation/page-layout.md): framed areas, the draggable split, descriptions as data with KaTeX, fit to width, matrices with inputs
 - [Development](documentation/development.md): commands, paths and deployment, version and last update, scene lifecycle, shared state
@@ -99,6 +100,7 @@ The top-left links switch between the pages; the bottom-left bar links to this r
 - **spaces** (`/spaces`): the steps between coordinate spaces under the categories 3D → 3D (local → world: position, rotation, scale make the model matrix; local and world axes in the viewport; world → camera: a camera typed as eye and target makes the view matrix by lookAt, the world moves until the camera is at the origin; camera → clip: a perspective camera's frustum with fov, near, far, the clip test; clip → NDC: the divide by w squeezes the frustum into the cube, depth kept; NDC → screen: width and height in pixels, the cube stretches onto the pixel grid, the point's pixel and depth) and 3D → 2D (orthographic and perspective projection, a transformation that cannot be undone); each step says from which space to which; same panel and stage bar as the transformations page ([more](documentation/spaces-page.md))
 - **unfolding cube** (`/unfolding`): a cube that turns by itself after 4 s without input, stops when you move, unfolds into its flat net on a click; face names and Blender-style colours as toggles; the reference for the coming origami page ([more](documentation/unfolding-page.md))
 - **origami** (`/origami`): a flat sheet folded into a finished piece, step by step: play, step buttons and a progress line, every change of step played (no dragging); models are JSON files, bundled ones with their own link (`/origami/dodecahedron`, `/origami/cube`, `/origami/plane`: a paper plane with creases, a flip, wings folded through every layer, and its final pose) or dropped on the page ([more](documentation/origami-page.md))
+- **wave** (`/wave`): a point of the complex plane moving with time, drawn along the t axis with its three projections -- the circle (Re, Im) on the front plane, cos on the floor, sin on the back wall; Re(t) and Im(t) typed as formulas (the parser from imge's function plotter), every other name a parameter slider, a time bar with play; presets: the complex exponential e^((a+iω)t) and a three-term Fourier square wave ([more](documentation/wave-page.md))
 - **display model** (`/import_gltf`): a lit scene for a model loaded in the settings overlay
 - **motion animation** (`/keyframe`): a gltf model playing its keyframe animation
 - **pixel shader** (`/pixel`): low resolution render with colour quantization, depth + normal outlines, instanced grass with wind sway and a moving point light
@@ -137,6 +139,8 @@ The top-left links switch between the pages; the bottom-left bar links to this r
 - [x] spaces: camera → clip (frustum, clip test) and clip → NDC (the divide by w) under 3D → 3D: depth is kept
 - [x] spaces: NDC → screen under 3D → 3D (viewport transform, pixel grid, depth 0..1: still 3D); each step names its start and end space
 - [ ] spaces: tangent space
+- [x] wave: base page -- curve along t, three projections, formulas and parameters, presets
+- [ ] wave: Euler step by step; Fourier with arrows tip to tail (epicycles)
 - [ ] spaces: rasterization and the depth test
 - [x] hand gizmo model: simple low-poly right hand, flat colours with one outline, fingers along the axes in the axis colours
 - [x] gizmo: hand button (hand instead of the axes), R / L for right- and left-handed axes
