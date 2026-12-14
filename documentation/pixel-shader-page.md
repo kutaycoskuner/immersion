@@ -14,7 +14,7 @@ Every frame is drawn in four passes (`src/lib/components/ThreePixelShader.svelte
 ## The panel
 
 - **stage**: what the final pass shows -- `final` (the finished picture), `colour` (pass 3), `normals` (pass 1), `object depth` (pass 2), `scene depth` (pass 3), `outlines` (only the outlines, over the page background). The line under the buttons names the pass. It is the final shader's `uStage` uniform, so it works as long as the edited final shader keeps those branches
-- **shader**: which fragment shader to edit -- `final pass` (pp-frag), `objects` (pixel-frag), `ground` (ground-frag), `grass` (instanced-frag); a `*` marks one that differs from the original
+- **shader**: which fragment shader to edit -- `final pass` (pp-frag), `objects` (pixel-frag), `ground` (ground-frag), `grass` (instanced-frag); a `*` marks one that differs from the original; the line below names the techniques in it
 - **editor**: its GLSL source, **syntax-highlighted** -- keywords, types, qualifiers (`uniform`, `varying` ...), built-in functions and variables (`mix`, `texture2D`, `gl_FragColor` ...), numbers, comments, `#` lines, and this project's naming: `uName` uniforms, `vName` varyings. A pause in typing (0.4 s) applies it to the running scene; Tab inserts a tab
     - a shader that does not compile: the compiler's message shows under the editor, with line numbers counted in the text you see, and that line is marked red in the editor (the compiler names the line where it noticed the problem: a missing `;` shows on the next statement); the **last working version keeps drawing**, so the picture never breaks
     - **reset** puts the original source back
@@ -43,11 +43,14 @@ The scene background is the page background (`--bg`), as on every page. The pass
 | File | What it does |
 | --- | --- |
 | `src/routes/(app)/pixel/+page.svelte` | the page: the picture, the panel framed on the left, the toggle |
-| `src/lib/components/ThreePixelShader.svelte` | the scene and its four passes; applies the stage and the edited sources, reports errors |
-| `src/lib/components/PixelShaderPanel.svelte` | the panel: stages, shader choice, editor, error, reset |
-| `src/lib/pixel/stages.ts` | the stages and the editable shaders, as data; the original sources |
+| `src/lib/components/ThreePixelShader.svelte` | the scene and its four passes; applies the stage |
+| `src/lib/components/ShaderDock.svelte` | the panel framed at the left with its toggle; shared with the [pixel world page](pixel-world-page.md) |
+| `src/lib/components/PixelShaderPanel.svelte` | the panel: stages, shader choice, editor, error, reset; shared too |
+| `src/lib/pixel/bench.ts` | what a page gives the panel: its stages, editable shaders, original sources and the stores between panel and scene |
+| `src/lib/pixel/liveShaders.ts` | the live edit: applies the sources, reports errors, puts the working source back |
+| `src/lib/pixel/stages.ts` | the stages and the editable shaders, as data |
 | `src/lib/pixel/glslHighlight.ts` | GLSL syntax highlighting (tokens to coloured spans), the error's line from the compiler's message |
-| `src/lib/stores/pixelShader.ts` | `PIXEL_STAGE`, `SHADER_SOURCES`, `SHADER_ERRORS` |
+| `src/lib/stores/pixelShader.ts` | `PIXEL_BENCH`, this page's bench |
 | `src/lib/shaders/pp-frag.glsl`, `src/lib/materials/pp.mat.ts` | the final pass: outlines, stages (`uStage`), background (`uBackground`) |
 | `src/lib/shaders/pixel-frag.glsl`, `ground-frag.glsl`, `instanced-frag.glsl` | the objects', the ground's and the grass's colour |
 

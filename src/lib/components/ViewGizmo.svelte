@@ -2,7 +2,7 @@
 	// -----------------------------------------------------------------------------------------
 	//   author          : Kutay Coskuner
 	//   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)
-	//   last update     : 2026-11-21
+	//   last update     : 2026-12-12
 	//   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 	//                     Check outputs before relying on them.
 	// -----------------------------------------------------------------------------------------
@@ -52,6 +52,7 @@
 			frame = requestAnimationFrame(follow);
 		};
 		follow();
+		ortho = controller.ortho; // a scene may start orthographic
 		const unsubscribe = controller.subscribe(() => (ortho = controller.ortho));
 		return () => {
 			cancelAnimationFrame(frame);

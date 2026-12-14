@@ -2,7 +2,7 @@
 	// -----------------------------------------------------------------------------------------
 	//   author          : Kutay Coskuner
 	//   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)
-	//   last update     : 2026-12-11
+	//   last update     : 2026-12-12
 	//   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 	//                     Check outputs before relying on them.
 	// -----------------------------------------------------------------------------------------
@@ -10,14 +10,13 @@
 	// pixel resolution -- 1 the objects' normals, 2 the objects' depth, 3 the scene's colour
 	// and depth -- and 4 a final pass (pp-frag.glsl) that draws outlines from them and scales up
 	// to the screen. Its panel (PixelShaderPanel.svelte) picks the stage the final pass shows
-	// (PIXEL_STAGE: one of the textures, or the outlines alone) and edits the fragment shaders
-	// live (SHADER_SOURCES): a new source is applied at once; a shader that does not compile
-	// is reported (SHADER_ERRORS, lines counted in the source as typed) and its last working
-	// source is put back, so the picture never breaks. Stages and editable shaders:
-	// $lib/pixel/stages.
+	// (one of the textures, or the outlines alone) and edits the fragment shaders live
+	// ($lib/pixel/liveShaders: a shader that does not compile is reported and its last working
+	// source put back, so the picture never breaks). Stages and editable shaders:
+	// $lib/pixel/stages, shared with the panel through PIXEL_BENCH.
 	import { onMount, onDestroy } from 'svelte';
-	import { EDITABLE_SHADERS } from '$lib/pixel/stages';
-	import { PIXEL_STAGE, SHADER_ERRORS, SHADER_SOURCES } from '$lib/stores/pixelShader';
+	import { liveShaders } from '$lib/pixel/liveShaders';
+	import { PIXEL_BENCH } from '$lib/stores/pixelShader';
 	import { base } from '$app/paths';
 	import { browser } from '$app/environment';
 	import * as THREE from 'three';
@@ -447,65 +446,10 @@
 
 		// the panel: the stage the final pass shows, and the shaders edited live
 		// -------------------------------------------------------------------------------
-		// three.js checks a shader when it is first drawn, so a new source is "pending" until
-		// it has been drawn twice without an error; an error puts the last working source back
-		const working: Record<string, string> = Object.fromEntries(
-			EDITABLE_SHADERS.map((s) => [s.id, s.material.fragmentShader])
-		);
-		const pending = new Map<string, { source: string; frames: number }>();
-		const setError = (id: string, error: string | null) =>
-			SHADER_ERRORS.update((e) => ({ ...e, [id]: error }));
-
-		renderer.debug.onShaderError = (gl, program, _vertex, fragment) => {
-			const full = gl.getShaderSource(fragment) ?? '';
-			// the pending shader whose source this is (three may rewrite a source a little: with
-			// a single one pending, it is that one)
-			const candidates = EDITABLE_SHADERS.filter((s) => pending.has(s.id));
-			const shader =
-				candidates.find((s) => full.includes(pending.get(s.id)!.source)) ??
-				(candidates.length === 1 ? candidates[0] : undefined);
-			const log = (
-				gl.getShaderInfoLog(fragment) ||
-				gl.getProgramInfoLog(program) ||
-				'did not compile'
-			).trim();
-			if (!shader) return void console.error(log);
-			// three puts its own lines before the source: count from the source as typed
-			const offset = full.split('\n').length - pending.get(shader.id)!.source.split('\n').length;
-			const message = log.replace(
-				/(\d+):(\d+):/g,
-				(_, file, line) => `line ${Number(line) - offset}:`
-			);
-			pending.delete(shader.id);
-			shader.material.fragmentShader = working[shader.id];
-			shader.material.needsUpdate = true;
-			setError(shader.id, message);
-		};
-
-		function applySources(sources: Record<string, string>) {
-			for (const shader of EDITABLE_SHADERS) {
-				const source = sources[shader.id];
-				if (source === undefined || source === shader.material.fragmentShader) continue;
-				shader.material.fragmentShader = source;
-				shader.material.needsUpdate = true;
-				pending.set(shader.id, { source, frames: 0 });
-			}
-		}
-
-		/** After a frame: a pending source drawn twice without an error is the working one. */
-		function settlePending() {
-			for (const [id, p] of pending) {
-				if (++p.frames < 2) continue;
-				working[id] = p.source;
-				pending.delete(id);
-				setError(id, null);
-			}
-		}
-
-		const unsubscribeStage = PIXEL_STAGE.subscribe(
+		const live = liveShaders(renderer, PIXEL_BENCH);
+		const unsubscribeStage = PIXEL_BENCH.stage.subscribe(
 			(stage) => (PostProcessMaterial.uniforms.uStage.value = stage)
 		);
-		const unsubscribeSources = SHADER_SOURCES.subscribe(applySources);
 
 		// the gizmo's views, drag orbit and keys; made after the start position is set,
 		// which becomes its reset view
@@ -573,7 +517,7 @@
 			renderer.setRenderTarget(null);
 			renderer.setViewport(0, 0, window.innerWidth, window.innerHeight);
 			renderer.render(fullscreenPassScene, fullscreenPassCamera);
-			settlePending();
+			live.settle();
 
 			// update controls + helpers
 			// ---------------------------------------------------------------------------
@@ -598,13 +542,7 @@
 			unsubscribeModel();
 			unsubscribeTheme();
 			unsubscribeStage();
-			unsubscribeSources();
-			// the materials outlive the page: leave them with the sources that work
-			for (const shader of EDITABLE_SHADERS)
-				if (shader.material.fragmentShader !== working[shader.id]) {
-					shader.material.fragmentShader = working[shader.id];
-					shader.material.needsUpdate = true;
-				}
+			live.dispose();
 			if (model) scene.remove(model); // the model belongs to the store, not to this scene
 			renderer.dispose();
 		};

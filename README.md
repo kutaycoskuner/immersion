@@ -12,7 +12,7 @@
     <img alt="SvelteKit 2" src="https://img.shields.io/badge/SvelteKit-2-orange?logo=svelte&logoColor=white" />
     <img alt="Svelte 5" src="https://img.shields.io/badge/Svelte-5-orange?logo=svelte&logoColor=white" />
     <img alt="Three.js" src="https://img.shields.io/badge/Three.js-0.180-black?logo=three.js&logoColor=white" />
-    <img alt="Version" src="https://img.shields.io/badge/Version-0.43.0-blue" />
+    <img alt="Version" src="https://img.shields.io/badge/Version-0.44.0-blue" />
     <img alt="Project Start" src="https://img.shields.io/badge/project_start-05_Jan_2025-green" />
     <img alt="Last Update" src="https://img.shields.io/github/last-commit/kutaycoskuner/immersion/dev" />
 </p>
@@ -88,6 +88,8 @@ More in [development](documentation/development.md): deployment, version bar, ho
 - [Writing an origami model](documentation/origami-model-guide.md): a guide for LLMs (and people) making new fold models -- the file's fields and rules, solids and paper, fold-through, computing the numbers, checking the result; also served as [llms.txt](https://kutaycoskuner.github.io/immersion/llms.txt), self-contained, to give a language model as one link
 - [Wave page](documentation/wave-page.md): z(t) = Re(t) + i Im(t) along a time axis with its three projections (circle, cosine, sine); formulas typed as in the function plotter, parameters as sliders, presets, the base for Euler and Fourier
 - [Pixel shader page](documentation/pixel-shader-page.md): the four passes (object normals, object depth, scene colour and depth, outlines and upscale), the stage switch, the live shader editor and how its errors work
+- [Pixel world: the techniques in its shaders](documentation/pixel-world-explained.md): instancing, billboarding, deferred shading, color quantization, shadow map, outlines, pixelation ... each with its code, compared with the first pixel study
+- [Pixel world page](documentation/pixel-world-page.md): what makes the look (light counted in levels, grass lit at its foot, whole pixels), the four passes, the panels, how to change colours, grass and objects
 - [Unfolding cube page](documentation/unfolding-page.md): use, toolbar, how the cube's hinges fold, the base for origami
 - [Page layout](documentation/page-layout.md): framed areas, the draggable split, descriptions as data with KaTeX, fit to width, matrices with inputs
 - [Development](documentation/development.md): commands, paths and deployment, version and last update, scene lifecycle, shared state
@@ -105,6 +107,7 @@ The top-left links switch between the pages; the bottom-left bar links to this r
 - **display model** (`/import_gltf`): a lit scene for a model loaded in the settings overlay
 - **motion animation** (`/keyframe`): a gltf model playing its keyframe animation
 - **pixel shader** (`/pixel`): low resolution render with colour quantization, depth + normal outlines, instanced grass with wind sway and a moving point light. A panel shows each pass on its own (colour, normals, object depth, scene depth, outlines) and edits the fragment shaders live, syntax-highlighted: errors are shown and their line marked, the last working version keeps drawing ([more](documentation/pixel-shader-page.md))
+- **pixel world** (`/pixelworld`): a small world as 3D pixel art, inspired by [t3ssel8r](https://www.youtube.com/@t3ssel8r)'s awesome work: a windy field of grass and a stone ruin whose light comes in whole steps -- a sun and moon by the hour, drifting cloud shadows, a lamp that can follow the mouse. Stages and shaders as on the pixel shader page ([more](documentation/pixel-world-page.md))
 
 # Features
 
@@ -130,6 +133,9 @@ The top-left links switch between the pages; the bottom-left bar links to this r
 - [x] pixel scene: gpu instancing with a custom shader, billboarded alpha textured grass, wind sway
 - [x] pixel scene: point light interaction, ground colour passed to the grass, colour quantization
 - [x] pixel scene: depth + normal screen space outlines, pixelization
+- [x] pixel world: flat grass reactive to light in steps (sun, moon, lamp, clouds), object shadows and edges, pixel-steady camera
+- [x] pixel world: weather (sunny, cloudy, windy, rain, storm, snow)
+- [ ] pixel world: trees; water with reflections
 - [x] transformations page: translation matrix, before / after stages, cube moved by the matrix
 - [x] transformations: draggable 0..1 bar for the stage t, all values follow it
 - [x] transformations: scaling, switch between translation / scaling / rotation

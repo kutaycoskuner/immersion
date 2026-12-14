@@ -2,35 +2,38 @@
 	// -----------------------------------------------------------------------------------------
 	//   author          : Kutay Coskuner
 	//   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)
-	//   last update     : 2026-12-11
+	//   last update     : 2026-12-13
 	//   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 	//                     Check outputs before relying on them.
 	// -----------------------------------------------------------------------------------------
-	// Panel of the pixel shader page, beside the picture:
+	// Panel of a shader page (pixel shader, pixel world), beside the picture; what it offers is
+	// its `bench` ($lib/pixel/bench):
 	//   stage   what the final pass shows: the finished picture, or one of the passes' textures
-	//           (colour, normals, object depth, scene depth), or the outlines alone
-	//   shader  which fragment shader to edit: the final pass, the objects, the ground, the grass
+	//   shader  which of the page's fragment shaders to edit
 	//   editor  its GLSL source, syntax-highlighted ($lib/pixel/glslHighlight: the coloured text
 	//           is drawn behind a transparent textarea, scrolled with it, so typing stays a
 	//           plain textarea); a pause in typing applies it to the running scene, where it is
 	//           compiled -- an error shows here (lines counted in this text, its line marked)
 	//           and the last working source keeps drawing; Tab inserts a tab; reset goes back
 	//           to the original
-	// Writes PIXEL_STAGE and SHADER_SOURCES, reads SHADER_ERRORS ($lib/stores/pixelShader); the
-	// lists are $lib/pixel/stages.
 	import { onDestroy } from 'svelte';
-	import { EDITABLE_SHADERS, ORIGINAL_SOURCES, STAGES } from '$lib/pixel/stages';
-	import { PIXEL_STAGE, SHADER_ERRORS, SHADER_SOURCES } from '$lib/stores/pixelShader';
+	import type { ShaderBench } from '$lib/pixel/bench';
 	import { errorLine, highlightGlsl } from '$lib/pixel/glslHighlight';
+
+	let { bench }: { bench: ShaderBench } = $props();
+	// a page's bench never changes while its panel is open
+	// svelte-ignore state_referenced_locally
+	const { stages, shaders, originals, stage: stageId, sources, errors } = bench;
 
 	const APPLY_AFTER_MS = 400; // a pause in typing this long applies the source
 
-	let shader = $state(EDITABLE_SHADERS[0].id);
+	let shader = $state(shaders[0].id);
 	// the text being typed; follows the store when another shader is picked or reset
-	let text = $state($SHADER_SOURCES[EDITABLE_SHADERS[0].id]);
-	const stage = $derived(STAGES.find((s) => s.id === $PIXEL_STAGE) ?? STAGES[0]);
-	const error = $derived($SHADER_ERRORS[shader] ?? null);
-	const changed = $derived($SHADER_SOURCES[shader] !== ORIGINAL_SOURCES[shader]);
+	let text = $state($sources[shaders[0].id]);
+	const stage = $derived(stages.find((s) => s.id === $stageId) ?? stages[0]);
+	const shaderNote = $derived(shaders.find((s) => s.id === shader)?.note);
+	const error = $derived($errors[shader] ?? null);
+	const changed = $derived($sources[shader] !== originals[shader]);
 	// the coloured copy behind the textarea; a trailing newline keeps its last line as tall
 	const highlighted = $derived(highlightGlsl(text) + '\n');
 	const markedLine = $derived(errorLine(error));
@@ -39,7 +42,7 @@
 
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	function apply(id: string, source: string) {
-		SHADER_SOURCES.update((all) => ({ ...all, [id]: source }));
+		sources.update((all) => ({ ...all, [id]: source }));
 	}
 	function typed(value: string) {
 		text = value;
@@ -49,13 +52,13 @@
 	}
 	function pick(id: string) {
 		clearTimeout(timer);
-		if (text !== $SHADER_SOURCES[shader]) apply(shader, text); // keep what was typed
+		if (text !== $sources[shader]) apply(shader, text); // keep what was typed
 		shader = id;
-		text = $SHADER_SOURCES[id];
+		text = $sources[id];
 	}
 	function reset() {
 		clearTimeout(timer);
-		text = ORIGINAL_SOURCES[shader];
+		text = originals[shader];
 		apply(shader, text);
 	}
 	/** Tab inserts a tab instead of leaving the editor. */
@@ -70,7 +73,7 @@
 	}
 	onDestroy(() => {
 		clearTimeout(timer);
-		if (text !== $SHADER_SOURCES[shader]) apply(shader, text);
+		if (text !== $sources[shader]) apply(shader, text);
 	});
 </script>
 
@@ -78,12 +81,12 @@
 	<div class="row">
 		<span class="label">stage</span>
 		<nav class="buttons" aria-label="what the final pass shows">
-			{#each STAGES as s (s.id)}
+			{#each stages as s (s.id)}
 				<button
 					class="pixel-button"
-					class:selected={s.id === $PIXEL_STAGE}
+					class:selected={s.id === $stageId}
 					title={s.note}
-					onclick={() => PIXEL_STAGE.set(s.id)}
+					onclick={() => stageId.set(s.id)}
 				>
 					{s.label}
 				</button>
@@ -95,13 +98,20 @@
 	<div class="row">
 		<span class="label">shader</span>
 		<nav class="buttons" aria-label="which shader to edit">
-			{#each EDITABLE_SHADERS as s (s.id)}
-				<button class="pixel-button" class:selected={s.id === shader} onclick={() => pick(s.id)}>
-					{s.label}{$SHADER_SOURCES[s.id] !== ORIGINAL_SOURCES[s.id] ? ' *' : ''}
+			{#each shaders as s (s.id)}
+				<button
+					class="pixel-button"
+					class:selected={s.id === shader}
+					title={s.note}
+					onclick={() => pick(s.id)}
+				>
+					{s.label}{$sources[s.id] !== originals[s.id] ? ' *' : ''}
 				</button>
 			{/each}
 		</nav>
 	</div>
+
+	<p class="note">{shaderNote}</p>
 
 	<div class="code" class:invalid={!!error}>
 		<!-- the coloured text, behind; moved with the textarea's scrolling -->

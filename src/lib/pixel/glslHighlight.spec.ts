@@ -1,7 +1,7 @@
 // -----------------------------------------------------------------------------------------
 //   author          : Kutay Coskuner
 //   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)
-//   last update     : 2026-12-11
+//   last update     : 2026-12-12
 //   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 //                     Check outputs before relying on them.
 // -----------------------------------------------------------------------------------------
@@ -11,7 +11,8 @@
 // Run: pnpm test:unit --run
 import { describe, expect, it } from 'vitest';
 import { errorLine, highlightGlsl, wordKind } from './glslHighlight';
-import { ORIGINAL_SOURCES } from './stages';
+import { PIXEL_BENCH } from '$lib/stores/pixelShader';
+import { WORLD_BENCH } from '$lib/stores/pixelWorld';
 
 /** The text of the HTML again: tags dropped, entities back. */
 const text = (html: string) =>
@@ -23,8 +24,9 @@ const text = (html: string) =>
 
 describe('highlightGlsl', () => {
 	it('keeps every character, so it lines up with the editor', () => {
-		for (const source of Object.values(ORIGINAL_SOURCES))
-			expect(text(highlightGlsl(source))).toBe(source);
+		for (const bench of [PIXEL_BENCH, WORLD_BENCH])
+			for (const source of Object.values(bench.originals))
+				expect(text(highlightGlsl(source))).toBe(source);
 		const tricky = 'a < b && c > d; /* open\n<tag> */ x\t// end & <\n#define N 2\n';
 		expect(text(highlightGlsl(tricky))).toBe(tricky);
 	});

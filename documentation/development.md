@@ -28,7 +28,7 @@ The bottom-left bar shows `v<version> · last update <build date>`. The version 
 - each 3d scene is a component that builds everything in `onMount` and frees it in the returned cleanup: animation loop (`cancelAnimationFrame`), listeners (named handlers, so they can be removed), store subscriptions, controls, gizmo, geometries and materials, renderer. Without this every visit to a page adds another render loop
 - scenes in framed areas (vectors, transformations, spaces, wave) size themselves to their area with a `ResizeObserver`, not to the window
 - `src/lib/three/sceneHelpers.ts`: the fading ground grid with its axes, theme colours (scene background = page background), freeing a group's resources
-- every page's 3D background is the page background (`--bg`, `#121212` in the dark theme), and follows the theme. The pixel shader draws into linear render targets and writes them to the screen unconverted, so its scene background would come out black: its last pass (`src/lib/shaders/pp-frag.glsl`) paints the page colour itself (`uBackground`) wherever nothing was drawn
+- every page's 3D background is the page background (`--bg`, `#121212` in the dark theme), and follows the theme. The pixel shader draws into linear render targets and writes them to the screen unconverted, so its scene background would come out black: its last pass (`src/lib/shaders/pp-frag.glsl`) paints the page colour itself (`uBackground`) wherever nothing was drawn. The pixel world does the same in `src/lib/shaders/pixelworld/final-frag.glsl`
 - camera: [viewport gizmo](viewport-gizmo.md)
 
 ## Code taken from imge
@@ -37,7 +37,7 @@ The bottom-left bar shows `v<version> · last update <build date>`. The version 
 
 ## Shared state
 
-Svelte stores in `src/lib/stores/` (`vectors.ts`, `transform.ts`, `wave.ts`) hold what a page's parts share (inputs, chosen product, stage, formulas and parameters, time), so leaving a page and coming back keeps them. A model loaded in the settings overlay is `src/store/model_store.ts`.
+Svelte stores in `src/lib/stores/` (`vectors.ts`, `transform.ts`, `wave.ts`, `pixelShader.ts`, `pixelWorld.ts`) hold what a page's parts share (inputs, chosen product, stage, formulas and parameters, time), so leaving a page and coming back keeps them. A model loaded in the settings overlay is `src/store/model_store.ts`.
 
 ## Code style
 

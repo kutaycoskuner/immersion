@@ -1,7 +1,7 @@
 // -----------------------------------------------------------------------------------------
 //   author          : Kutay Coskuner
 //   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)
-//   last update     : 2026-12-11
+//   last update     : 2026-12-12
 //   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 //                     Check outputs before relying on them.
 // -----------------------------------------------------------------------------------------
@@ -35,7 +35,9 @@ const TYPES = new Set(
 	).split(' ')
 );
 const QUALIFIERS = new Set(
-	'uniform varying attribute in out inout const precision highp mediump lowp flat smooth'.split(' ')
+	'uniform varying attribute in out inout const precision highp mediump lowp flat smooth layout'.split(
+		' '
+	)
 );
 const BUILTINS = new Set(
 	(
@@ -43,7 +45,7 @@ const BUILTINS = new Set(
 		'abs sign floor ceil fract mod min max clamp mix step smoothstep length distance dot cross ' +
 		'normalize faceforward reflect refract matrixCompMult transpose inverse lessThan lessThanEqual ' +
 		'greaterThan greaterThanEqual equal notEqual any all not texture texture2D textureCube ' +
-		'texture2DLod dFdx dFdy fwidth gl_FragColor gl_FragCoord gl_Position gl_PointSize ' +
+		'texture2DLod texelFetch textureSize dFdx dFdy fwidth gl_FragColor gl_FragCoord gl_Position gl_PointSize ' +
 		'gl_FrontFacing gl_PointCoord'
 	).split(' ')
 );

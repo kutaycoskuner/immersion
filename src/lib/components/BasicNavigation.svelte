@@ -2,7 +2,7 @@
 	// -----------------------------------------------------------------------------------------
 	//   author          : Kutay Coskuner
 	//   ai-contributors : unknown (before 2026-11-21), Claude Opus 5.5 (claude-opus-5-5)
-	//   last update     : 2026-12-01
+	//   last update     : 2026-12-14
 	//   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 	//                     Check outputs before relying on them.
 	// -----------------------------------------------------------------------------------------
@@ -21,7 +21,8 @@
 		{ path: 'wave', label: 'wave', active: true },
 		{ path: 'import_gltf', label: 'display model', active: true },
 		{ path: 'keyframe', label: 'motion animation', active: true },
-		{ path: 'pixel', label: 'pixel shader', active: true }
+		{ path: 'pixel', label: 'pixel shader', active: true },
+		{ path: 'pixelworld', label: 'pixel world', active: true }
 	];
 </script>
 
