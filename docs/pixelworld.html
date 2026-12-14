@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<!-- <link rel="icon" href="./favicon.png" /> -->
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link
+			rel="icon"
+			type="image/x-icon"
+			href="./favicons/favicon_default_32.ico"
+		/>
+		<link rel="stylesheet" href="./styles/settings_overlay.css" />
+		<link rel="stylesheet" href="./styles/main.css" />
+		<link rel="stylesheet" href="./styles/tweakpane_ui.css" />
+		
+		<link href="./_app/immutable/assets/0.tn0RQdqM.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/2.BCnAdor5.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/ColorTheme.CQsDgStu.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/Area.D6JRSdje.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/ShaderDock.BtQzkU39.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/10.DHSN8B5z.css" rel="stylesheet">
+		<link rel="modulepreload" href="./_app/immutable/entry/start.CMEOuiww.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/DtzaUoqf.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/CrHPiG_Z.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/BcnUV2js.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/D0iwhpLH.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/BObYEzq5.js">
+		<link rel="modulepreload" href="./_app/immutable/entry/app.DF6tqsTS.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/PPVm8Dsz.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/Cem-L-Xa.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/CS_yHAKg.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/DONUaTR5.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/j-IbeZ2l.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/BektWnnE.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/VO4hz3dI.js">
+		<link rel="modulepreload" href="./_app/immutable/nodes/0.B5XnLB9w.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/B33edt9P.js">
+		<link rel="modulepreload" href="./_app/immutable/nodes/2.By1NG3o2.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/DMHJbpe6.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/W2P2uEM7.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/B9LT5_lF.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/uV1HjWku.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/cwHjyFx9.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/Dq4GI0ov.js">
+		<link rel="modulepreload" href="./_app/immutable/nodes/10.B9hzhMg7.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/DZssBqP5.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/BKWDIr4v.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/Dw8Fz619.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/waEYqauQ.js">
+
+		<!-- setting up color theme on init -->
+		<script>
+			(function () {
+				try {
+					//const theme = localStorage.getItem('color-scheme') || 'light';
+					const theme = 'dark';
+
+					document.documentElement.setAttribute('color-scheme', theme);
+					localStorage.setItem('color-scheme', theme);
+				} catch (e) {
+					console.error('LocalStorage access error:', e);
+				}
+			})();
+		</script>
+
+
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[--><!----><!--[--><!--[--><!----><nav class="svelte-1mdl6b2"><div class="icon-group svelte-1mdl6b2"><!--[--><a href="https://github.com/kutaycoskuner/immersion" target="_blank" rel="noopener noreferrer" class="icon-button svelte-1mdl6b2" aria-label="to github repository"><!----><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385c.6.105.825-.255.825-.57c0-.285-.015-1.23-.015-2.235c-3.015.555-3.795-.735-4.035-1.41c-.135-.345-.72-1.41-1.23-1.695c-.42-.225-1.02-.78-.015-.795c.945-.015 1.62.87 1.845 1.23c1.08 1.815 2.805 1.305 3.495.99c.105-.78.42-1.305.765-1.605c-2.67-.3-5.46-1.335-5.46-5.925c0-1.305.465-2.385 1.23-3.225c-.12-.3-.54-1.53.12-3.18c0 0 1.005-.315 3.3 1.23c.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23c.66 1.65.24 2.88.12 3.18c.765.84 1.23 1.905 1.23 3.225c0 4.605-2.805 5.625-5.475 5.925c.435.375.81 1.095.81 2.22c0 1.605-.015 2.895-.015 3.3c0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg><!----></a><a href="https://threejs.org/" target="_blank" rel="noopener noreferrer" class="icon-button svelte-1mdl6b2" aria-label="three.js"><!----><svg viewBox="0 0 226.77 226.77" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><g transform="translate(8.964 4.2527)" fill-rule="evenodd" stroke="#000" stroke-linecap="butt" stroke-linejoin="round" stroke-width="4"><path d="m63.02 200.61-43.213-174.94 173.23 49.874z"></path><path d="m106.39 50.612 21.591 87.496-86.567-24.945z"></path><path d="m84.91 125.03-10.724-43.465 43.008 12.346z"></path><path d="m63.458 38.153 10.724 43.465-43.008-12.346z"></path><path d="m149.47 62.93 10.724 43.465-43.008-12.346z"></path><path d="m84.915 125.06 10.724 43.465-43.008-12.346z"></path></g></svg><!----></a><a href="https://kutaycoskuner.github.io/port/computer_science" target="_blank" rel="noopener noreferrer" class="icon-button svelte-1mdl6b2" aria-label="other projects"><!----><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="100%" height="100%"><polygon points="24,4 34,10 34,22 24,28 14,22 14,10" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"></polygon><polygon points="14,22 24,28 24,40 14,46 4,40 4,28" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"></polygon><polygon points="34,22 44,28 44,40 34,46 24,40 24,28" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"></polygon></svg><!----></a><!--]--> <!--[!--><div class="label version svelte-1mdl6b2">v0.37.0 · last update 14-Dec-2026</div><!--]--></div></nav><!----> <nav class="svelte-1vy7vcc"><!--[--><!--[--><a href="./">vectors</a><!--]--><!--[--><a href="./transformations">transformations</a><!--]--><!--[--><a href="./spaces">spaces</a><!--]--><!--[--><a href="./unfolding">unfolding cube</a><!--]--><!--[--><a href="./origami">origami</a><!--]--><!--[--><a href="./wave">wave</a><!--]--><!--[--><a href="./import_gltf">display model</a><!--]--><!--[--><a href="./keyframe">motion animation</a><!--]--><!--[--><a href="./pixel">pixel shader</a><!--]--><!--]--></nav><!----> <!--[!--><!--]--><!----> <!--[!--><!----><main style="margin: 0; padding: 0; overflow: hidden;"><div style="position: relative;"><canvas style="display: block;"></canvas> <!--[!--><!--]--></div><!----> <button class="pixel-button toggle svelte-xo3a3y selected">◂ shader</button> <!--[--><div class="panel-slot svelte-xo3a3y"><section class="area svelte-n7didb"><h2 class="title svelte-n7didb">shader</h2> <!--[!--><div class="body svelte-n7didb"><div class="panel-body svelte-xo3a3y"><div class="panel svelte-hfsw0b"><div class="row svelte-hfsw0b"><span class="label svelte-hfsw0b">stage</span> <nav class="buttons svelte-hfsw0b" aria-label="what the final pass shows"><!--[--><button class="pixel-button svelte-hfsw0b selected" title="pass 4, outlines and pixelation: depth and normal edges, scaled up">final</button><button class="pixel-button svelte-hfsw0b" title="pass 3, color quantization: the ramp’s colour at the light level">lit</button><button class="pixel-button svelte-hfsw0b" title="pass 3, color quantization: the level alone, dark 0 to white 5">levels</button><button class="pixel-button svelte-hfsw0b" title="pass 2, surface data: which ramp a pixel takes, and its shade">ramps</button><button class="pixel-button svelte-hfsw0b" title="pass 2, surface data: the normals, for light and inner edges; grass has the ground’s">normals</button><button class="pixel-button svelte-hfsw0b" title="pass 2, color pass from ground to grass: where it is lit; a tuft at its foot">position</button><button class="pixel-button svelte-hfsw0b" title="pass 1, object shadows: the shadow map, depth from the sun">sun</button><!--]--></nav></div> <p class="note svelte-hfsw0b">pass 4, outlines and pixelation: depth and normal edges, scaled up</p> <div class="row svelte-hfsw0b"><span class="label svelte-hfsw0b">shader</span> <nav class="buttons svelte-hfsw0b" aria-label="which shader to edit"><!--[--><button class="pixel-button svelte-hfsw0b selected" title="deferred shading: color quantization with ramps, flat patches, object and cloud shadows, point light">light</button><button class="pixel-button svelte-hfsw0b" title="alpha cutout, wind sway in whole pixels, color pass from ground to grass">grass</button><button class="pixel-button svelte-hfsw0b" title="surface data only: ramp, normal, position">ground</button><button class="pixel-button svelte-hfsw0b" title="surface data, worn pixels from a hash">objects</button><button class="pixel-button svelte-hfsw0b" title="stateless particles: a one pixel line, then a splash">rain</button><button class="pixel-button svelte-hfsw0b" title="stateless particles: flakes; the snow that lies is in light">snow</button><button class="pixel-button svelte-hfsw0b" title="outlines from depth and normal edges, pixelation, stages">final pass</button><!--]--></nav></div> <p class="note svelte-hfsw0b">deferred shading: color quantization with ramps, flat patches, object and cloud shadows, point light</p> <div class="code svelte-hfsw0b"><div class="behind svelte-hfsw0b" aria-hidden="true"><div class="layer svelte-hfsw0b" style="transform: translate(0px, 0px);"><!--[!--><!--]--> <pre class="highlight svelte-hfsw0b"><!----><span class="tok-comment">// -----------------------------------------------------------------------------------------</span>
+<span class="tok-comment">//   author          : Kutay Coskuner</span>
+<span class="tok-comment">//   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)</span>
+<span class="tok-comment">//   last update     : 2026-12-13</span>
+<span class="tok-comment">//   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.</span>
+<span class="tok-comment">//                     Check outputs before relying on them.</span>
+<span class="tok-comment">// -----------------------------------------------------------------------------------------</span>
+<span class="tok-comment">// The light, for every surface at once: how much reaches a pixel, counted in whole levels,</span>
+<span class="tok-comment">// and its ramp's colour at that level.</span>
+<span class="tok-qualifier">uniform</span> <span class="tok-qualifier">highp</span> <span class="tok-type">sampler2D</span> <span class="tok-uniform">uTexSurface</span>;
+<span class="tok-qualifier">uniform</span> <span class="tok-qualifier">highp</span> <span class="tok-type">sampler2D</span> <span class="tok-uniform">uTexNormal</span>;
+<span class="tok-qualifier">uniform</span> <span class="tok-qualifier">highp</span> <span class="tok-type">sampler2D</span> <span class="tok-uniform">uTexPosition</span>;
+<span class="tok-qualifier">uniform</span> <span class="tok-qualifier">highp</span> <span class="tok-type">sampler2D</span> <span class="tok-uniform">uTexSun</span>;         <span class="tok-comment">// the objects' depth from the sun</span>
+
+<span class="tok-qualifier">uniform</span> <span class="tok-type">vec3</span> <span class="tok-uniform">uRamps</span>[RAMP_COLORS];        <span class="tok-comment">// LEVELS colours per ramp, one ramp after another</span>
+<span class="tok-qualifier">uniform</span> <span class="tok-type">vec3</span> <span class="tok-uniform">uSunDirection</span>;              <span class="tok-comment">// towards the sun or the moon</span>
+<span class="tok-qualifier">uniform</span> <span class="tok-type">float</span> <span class="tok-uniform">uSunStrength</span>;
+<span class="tok-qualifier">uniform</span> <span class="tok-type">mat4</span> <span class="tok-uniform">uSunMatrix</span>;                 <span class="tok-comment">// world to the sun's picture, 0..1</span>
+<span class="tok-qualifier">uniform</span> <span class="tok-type">float</span> <span class="tok-uniform">uAmbient</span>;                  <span class="tok-comment">// light that also reaches the shadows</span>
+<span class="tok-qualifier">uniform</span> <span class="tok-type">vec3</span> <span class="tok-uniform">uLitTint</span>;
+<span class="tok-qualifier">uniform</span> <span class="tok-type">vec3</span> <span class="tok-uniform">uShadeTint</span>;
+<span class="tok-qualifier">uniform</span> <span class="tok-type">float</span> <span class="tok-uniform">uClouds</span>;
+<span class="tok-qualifier">uniform</span> <span class="tok-type">vec2</span> <span class="tok-uniform">uWindDirection</span>;
+<span class="tok-qualifier">uniform</span> <span class="tok-type">float</span> <span class="tok-uniform">uCloudTime</span>;                <span class="tok-comment">// seconds, faster with the wind</span>
+<span class="tok-qualifier">uniform</span> <span class="tok-type">vec3</span> <span class="tok-uniform">uWeatherTint</span>;
+<span class="tok-qualifier">uniform</span> <span class="tok-type">float</span> <span class="tok-uniform">uWet</span>;                      <span class="tok-comment">// 0..1</span>
+<span class="tok-qualifier">uniform</span> <span class="tok-type">float</span> <span class="tok-uniform">uSnowCover</span>;                <span class="tok-comment">// 0..1 of the ground lies under snow</span>
+<span class="tok-qualifier">uniform</span> <span class="tok-type">float</span> <span class="tok-uniform">uFlash</span>;                    <span class="tok-comment">// 0..1, lightning</span>
+<span class="tok-qualifier">uniform</span> <span class="tok-type">vec3</span> <span class="tok-uniform">uLampPosition</span>;
+<span class="tok-qualifier">uniform</span> <span class="tok-type">float</span> <span class="tok-uniform">uLampStrength</span>;
+<span class="tok-qualifier">uniform</span> <span class="tok-type">float</span> <span class="tok-uniform">uTime</span>;
+
+<span class="tok-qualifier">layout</span>(location = <span class="tok-number">0</span>) <span class="tok-qualifier">out</span> <span class="tok-type">vec4</span> outColor;  <span class="tok-comment">// the colour, and the level (0..1) as alpha</span>
+
+<span class="tok-qualifier">const</span> <span class="tok-type">float</span> PATCHES = <span class="tok-number">1.7</span>;               <span class="tok-comment">// levels between the darkest and the lightest patch</span>
+<span class="tok-qualifier">const</span> <span class="tok-type">float</span> LAMP_REACH = <span class="tok-number">5.0</span>;            <span class="tok-comment">// units</span>
+<span class="tok-qualifier">const</span> <span class="tok-type">float</span> LAMP_STEPS = <span class="tok-number">4.0</span>;            <span class="tok-comment">// rings of lamp colour</span>
+<span class="tok-qualifier">const</span> <span class="tok-type">vec3</span> LAMP_TINT = <span class="tok-type">vec3</span>(<span class="tok-number">1.26</span>, <span class="tok-number">1.02</span>, <span class="tok-number">0.62</span>);
+<span class="tok-qualifier">const</span> <span class="tok-type">float</span> LAMP_RAMP = <span class="tok-number">4.0</span>;
+<span class="tok-qualifier">const</span> <span class="tok-type">float</span> RAIN_RAMP = <span class="tok-number">5.0</span>;
+<span class="tok-qualifier">const</span> <span class="tok-type">float</span> SNOW_RAMP = <span class="tok-number">6.0</span>;
+
+<span class="tok-comment">// -------------------------------------------------------------</span>
+<span class="tok-comment">// value noise</span>
+<span class="tok-comment">// -------------------------------------------------------------</span>
+<span class="tok-comment">// random numbers on a grid, blended smoothly between; clumps: three octaves of it</span>
+<span class="tok-type">float</span> hash(<span class="tok-type">vec2</span> p) {
+	<span class="tok-keyword">return</span> <span class="tok-builtin">fract</span>(<span class="tok-builtin">sin</span>(<span class="tok-builtin">dot</span>(p, <span class="tok-type">vec2</span>(<span class="tok-number">127.1</span>, <span class="tok-number">311.7</span>))) * <span class="tok-number">43758.5453</span>);
+}
+<span class="tok-type">float</span> noise(<span class="tok-type">vec2</span> p) {
+	<span class="tok-type">vec2</span> i = <span class="tok-builtin">floor</span>(p);
+	<span class="tok-type">vec2</span> f = <span class="tok-builtin">fract</span>(p);
+	f = f * f * (<span class="tok-number">3.0</span> - <span class="tok-number">2.0</span> * f);
+	<span class="tok-keyword">return</span> <span class="tok-builtin">mix</span>(
+		<span class="tok-builtin">mix</span>(hash(i), hash(i + <span class="tok-type">vec2</span>(<span class="tok-number">1.0</span>, <span class="tok-number">0.0</span>)), f.x),
+		<span class="tok-builtin">mix</span>(hash(i + <span class="tok-type">vec2</span>(<span class="tok-number">0.0</span>, <span class="tok-number">1.0</span>)), hash(i + <span class="tok-type">vec2</span>(<span class="tok-number">1.0</span>, <span class="tok-number">1.0</span>)), f.x),
+		f.y
+	);
+}
+<span class="tok-type">float</span> clumps(<span class="tok-type">vec2</span> p) {
+	<span class="tok-keyword">return</span> noise(p) * <span class="tok-number">0.6</span> + noise(p * <span class="tok-number">2.3</span> + <span class="tok-number">7.0</span>) * <span class="tok-number">0.28</span> + noise(p * <span class="tok-number">5.1</span> + <span class="tok-number">3.0</span>) * <span class="tok-number">0.12</span>;
+}
+
+<span class="tok-comment">// -------------------------------------------------------------</span>
+<span class="tok-comment">// object shadows: shadow map</span>
+<span class="tok-comment">// -------------------------------------------------------------</span>
+<span class="tok-comment">// 1 in the sun, 0 behind an object. The two small numbers are the bias: without it a surface</span>
+<span class="tok-comment">// shadows itself in stripes</span>
+<span class="tok-type">float</span> sunReaches(<span class="tok-type">vec3</span> p, <span class="tok-type">vec3</span> normal) {
+	<span class="tok-type">vec3</span> at = (<span class="tok-uniform">uSunMatrix</span> * <span class="tok-type">vec4</span>(p + normal * <span class="tok-number">0.06</span>, <span class="tok-number">1.0</span>)).xyz;
+	<span class="tok-keyword">if</span> (<span class="tok-builtin">any</span>(<span class="tok-builtin">lessThan</span>(at, <span class="tok-type">vec3</span>(<span class="tok-number">0.0</span>))) || <span class="tok-builtin">any</span>(<span class="tok-builtin">greaterThan</span>(at, <span class="tok-type">vec3</span>(<span class="tok-number">1.0</span>)))) <span class="tok-keyword">return</span> <span class="tok-number">1.0</span>;
+	<span class="tok-keyword">return</span> at.z - <span class="tok-number">0.0006</span> &gt; <span class="tok-builtin">texture</span>(<span class="tok-uniform">uTexSun</span>, at.xy).r ? <span class="tok-number">0.0</span> : <span class="tok-number">1.0</span>;
+}
+
+<span class="tok-comment">// -------------------------------------------------------------</span>
+<span class="tok-comment">// cloud shadows: drifting noise</span>
+<span class="tok-comment">// -------------------------------------------------------------</span>
+<span class="tok-comment">// 1 under clear sky, down to 0.25 under the middle of a cloud; they drift</span>
+<span class="tok-type">float</span> cloudLight(<span class="tok-type">vec3</span> p) {
+	<span class="tok-type">vec2</span> at = p.xz - <span class="tok-uniform">uSunDirection</span>.xz / <span class="tok-builtin">max</span>(<span class="tok-uniform">uSunDirection</span>.y, <span class="tok-number">0.3</span>) * p.y;
+	<span class="tok-type">float</span> cover = clumps(at * <span class="tok-number">0.11</span> - <span class="tok-uniform">uWindDirection</span> * <span class="tok-number">0.055</span> * <span class="tok-uniform">uCloudTime</span> + <span class="tok-number">20.0</span>);
+	<span class="tok-type">float</span> edge = <span class="tok-builtin">mix</span>(<span class="tok-number">0.95</span>, <span class="tok-number">0.3</span>, <span class="tok-uniform">uClouds</span>);
+	<span class="tok-keyword">return</span> <span class="tok-number">1.0</span> - <span class="tok-number">0.75</span> * <span class="tok-builtin">smoothstep</span>(edge, edge + <span class="tok-number">0.16</span>, cover) * <span class="tok-builtin">step</span>(<span class="tok-number">0.001</span>, <span class="tok-uniform">uClouds</span>);
+}
+
+<span class="tok-type">void</span> main() {
+	<span class="tok-comment">// -------------------------------------------------------------</span>
+	<span class="tok-comment">// deferred shading: read what the surface pass wrote</span>
+	<span class="tok-comment">// -------------------------------------------------------------</span>
+	<span class="tok-type">ivec2</span> at = <span class="tok-type">ivec2</span>(<span class="tok-builtin">gl_FragCoord</span>.xy);
+	<span class="tok-type">vec4</span> surface = <span class="tok-builtin">texelFetch</span>(<span class="tok-uniform">uTexSurface</span>, at, <span class="tok-number">0</span>);
+	<span class="tok-keyword">if</span> (surface.r &lt; <span class="tok-number">0.5</span>) {
+		outColor = <span class="tok-type">vec4</span>(<span class="tok-number">0.0</span>);
+		<span class="tok-keyword">return</span>;
+	}
+	<span class="tok-type">vec3</span> normal = <span class="tok-builtin">texelFetch</span>(<span class="tok-uniform">uTexNormal</span>, at, <span class="tok-number">0</span>).xyz;
+	<span class="tok-type">vec3</span> p = <span class="tok-builtin">texelFetch</span>(<span class="tok-uniform">uTexPosition</span>, at, <span class="tok-number">0</span>).xyz;
+	<span class="tok-type">float</span> ramp = <span class="tok-builtin">floor</span>(surface.r + <span class="tok-number">0.5</span>);
+	<span class="tok-type">float</span> shade = surface.g;
+
+	<span class="tok-comment">// -------------------------------------------------------------</span>
+	<span class="tok-comment">// snow cover: the ramp is swapped, patch by patch</span>
+	<span class="tok-comment">// -------------------------------------------------------------</span>
+	<span class="tok-comment">// what lies flat gets white where the noise is below the cover, so the patches grow; grass is</span>
+	<span class="tok-comment">// covered tuft by tuft (one foot each), the accent blades and the flowers look out</span>
+	<span class="tok-type">bool</span> flatTop = ramp == <span class="tok-number">1.0</span> || (ramp == <span class="tok-number">2.0</span> &amp;&amp; normal.y &gt; <span class="tok-number">0.6</span>);
+	<span class="tok-keyword">if</span> (<span class="tok-uniform">uSnowCover</span> &gt; <span class="tok-number">0.0</span> &amp;&amp; flatTop &amp;&amp; surface.b &lt; <span class="tok-number">0.5</span>) {
+		<span class="tok-type">float</span> height = noise(p.xz * <span class="tok-number">0.6</span> + <span class="tok-number">40.0</span>) * <span class="tok-number">0.6</span> + noise(p.xz * <span class="tok-number">1.9</span> + <span class="tok-number">9.0</span>) * <span class="tok-number">0.4</span>;
+		<span class="tok-keyword">if</span> (height &lt; <span class="tok-uniform">uSnowCover</span> * <span class="tok-number">1.15</span> - <span class="tok-number">0.12</span>) {
+			ramp = SNOW_RAMP;
+			shade = shade * <span class="tok-number">0.5</span> + <span class="tok-number">0.9</span>; <span class="tok-comment">// snow throws light back</span>
+		}
+	}
+
+	<span class="tok-comment">// -------------------------------------------------------------</span>
+	<span class="tok-comment">// flat patches: low-frequency noise on the shade</span>
+	<span class="tok-comment">// -------------------------------------------------------------</span>
+	<span class="tok-comment">// the meadow is not even: wide patches of lusher and drier grass, each one flat colour.</span>
+	<span class="tok-comment">// Only wide noise here: fine noise breaks the patches into grain</span>
+	<span class="tok-keyword">if</span> (ramp == <span class="tok-number">1.0</span> || ramp == SNOW_RAMP) shade += (noise(p.xz * <span class="tok-number">0.2</span>) * <span class="tok-number">0.8</span> + noise(p.xz * <span class="tok-number">0.5</span> + <span class="tok-number">5.0</span>) * <span class="tok-number">0.2</span> - <span class="tok-number">0.5</span>) * PATCHES;
+	<span class="tok-keyword">if</span> (ramp == <span class="tok-number">1.0</span> || ramp == <span class="tok-number">2.0</span>) shade -= <span class="tok-number">0.45</span> * <span class="tok-uniform">uWet</span>; <span class="tok-comment">// wet is darker</span>
+
+	<span class="tok-comment">// -------------------------------------------------------------</span>
+	<span class="tok-comment">// directional light: sun or moon</span>
+	<span class="tok-comment">// -------------------------------------------------------------</span>
+	<span class="tok-type">float</span> direct = <span class="tok-builtin">max</span>(<span class="tok-builtin">dot</span>(normal, <span class="tok-uniform">uSunDirection</span>), <span class="tok-number">0.0</span>);
+	<span class="tok-comment">// blades stand up: they catch a low sun the flat ground would miss</span>
+	<span class="tok-keyword">if</span> (ramp == <span class="tok-number">1.0</span> || ramp == <span class="tok-number">3.0</span> || ramp &gt;= RAIN_RAMP) direct = <span class="tok-builtin">mix</span>(direct, <span class="tok-number">0.62</span>, <span class="tok-number">0.5</span>);
+	direct *= <span class="tok-uniform">uSunStrength</span>;
+	direct *= sunReaches(p, normal) * cloudLight(p);
+
+	<span class="tok-comment">// -------------------------------------------------------------</span>
+	<span class="tok-comment">// point light: the lamp</span>
+	<span class="tok-comment">// -------------------------------------------------------------</span>
+	<span class="tok-comment">// less with the distance, none from LAMP_REACH on</span>
+	<span class="tok-type">vec3</span> toLamp = <span class="tok-uniform">uLampPosition</span> - p;
+	<span class="tok-type">float</span> near = <span class="tok-builtin">clamp</span>(<span class="tok-number">1.0</span> - <span class="tok-builtin">length</span>(toLamp) / LAMP_REACH, <span class="tok-number">0.0</span>, <span class="tok-number">1.0</span>);
+	<span class="tok-type">float</span> facing = <span class="tok-builtin">max</span>(<span class="tok-builtin">dot</span>(normal, <span class="tok-builtin">normalize</span>(toLamp)), <span class="tok-number">0.0</span>) * <span class="tok-number">0.7</span> + <span class="tok-number">0.3</span>;
+	<span class="tok-type">float</span> lamp = near * near * facing * <span class="tok-uniform">uLampStrength</span> * <span class="tok-number">2.2</span>;
+	lamp *= <span class="tok-number">1.0</span> - <span class="tok-number">0.75</span> * <span class="tok-builtin">smoothstep</span>(<span class="tok-number">0.1</span>, <span class="tok-number">0.5</span>, direct); <span class="tok-comment">// hardly seen in full sun</span>
+
+	<span class="tok-comment">// -------------------------------------------------------------</span>
+	<span class="tok-comment">// color quantization</span>
+	<span class="tok-comment">// -------------------------------------------------------------</span>
+	<span class="tok-comment">// the light counted in levels, the level an index into the ramp; the shade is added before</span>
+	<span class="tok-comment">// the floor, so it moves a pixel over an edge sooner or later</span>
+	<span class="tok-type">float</span> light = (<span class="tok-uniform">uAmbient</span> + direct + lamp * <span class="tok-number">0.7</span> + <span class="tok-uniform">uFlash</span> * <span class="tok-number">0.4</span>) * <span class="tok-type">float</span>(LEVELS);
+	<span class="tok-type">int</span> level = <span class="tok-builtin">clamp</span>(<span class="tok-type">int</span>(<span class="tok-builtin">floor</span>(light + shade)), <span class="tok-number">0</span>, LEVELS - <span class="tok-number">1</span>);
+	<span class="tok-type">vec3</span> color = <span class="tok-uniform">uRamps</span>[(<span class="tok-type">int</span>(ramp) - <span class="tok-number">1</span>) * LEVELS + level];
+
+	<span class="tok-comment">// -------------------------------------------------------------</span>
+	<span class="tok-comment">// color quantization of the lamp's tint</span>
+	<span class="tok-comment">// -------------------------------------------------------------</span>
+	<span class="tok-comment">// in steps too, else it would bring a gradient back</span>
+	<span class="tok-type">float</span> glow = <span class="tok-builtin">clamp</span>(<span class="tok-builtin">floor</span>((lamp + shade * <span class="tok-number">0.08</span>) * LAMP_STEPS + <span class="tok-number">0.35</span>) / LAMP_STEPS, <span class="tok-number">0.0</span>, <span class="tok-number">1.0</span>);
+	<span class="tok-keyword">if</span> (ramp != LAMP_RAMP) {
+		color *= direct &gt; <span class="tok-number">0.12</span> ? <span class="tok-uniform">uLitTint</span> : <span class="tok-uniform">uShadeTint</span>;
+		color *= <span class="tok-builtin">mix</span>(<span class="tok-uniform">uWeatherTint</span>, <span class="tok-type">vec3</span>(<span class="tok-number">1.05</span>, <span class="tok-number">1.1</span>, <span class="tok-number">1.25</span>), <span class="tok-uniform">uFlash</span>);
+		color = <span class="tok-builtin">mix</span>(color, <span class="tok-uniform">uRamps</span>[(<span class="tok-type">int</span>(ramp) - <span class="tok-number">1</span>) * LEVELS + level] * LAMP_TINT, glow);
+	}
+
+	outColor = <span class="tok-type">vec4</span>(color, <span class="tok-type">float</span>(level) / <span class="tok-type">float</span>(LEVELS - <span class="tok-number">1</span>));
+}
+
+<!----></pre></div></div> <textarea class="editor svelte-hfsw0b" spellcheck="false" aria-label="fragment shader source">// -----------------------------------------------------------------------------------------
+//   author          : Kutay Coskuner
+//   ai-contributors : Claude Opus 5.5 (claude-opus-5-5)
+//   last update     : 2026-12-13
+//   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
+//                     Check outputs before relying on them.
+// -----------------------------------------------------------------------------------------
+// The light, for every surface at once: how much reaches a pixel, counted in whole levels,
+// and its ramp's colour at that level.
+uniform highp sampler2D uTexSurface;
+uniform highp sampler2D uTexNormal;
+uniform highp sampler2D uTexPosition;
+uniform highp sampler2D uTexSun;         // the objects' depth from the sun
+
+uniform vec3 uRamps[RAMP_COLORS];        // LEVELS colours per ramp, one ramp after another
+uniform vec3 uSunDirection;              // towards the sun or the moon
+uniform float uSunStrength;
+uniform mat4 uSunMatrix;                 // world to the sun's picture, 0..1
+uniform float uAmbient;                  // light that also reaches the shadows
+uniform vec3 uLitTint;
+uniform vec3 uShadeTint;
+uniform float uClouds;
+uniform vec2 uWindDirection;
+uniform float uCloudTime;                // seconds, faster with the wind
+uniform vec3 uWeatherTint;
+uniform float uWet;                      // 0..1
+uniform float uSnowCover;                // 0..1 of the ground lies under snow
+uniform float uFlash;                    // 0..1, lightning
+uniform vec3 uLampPosition;
+uniform float uLampStrength;
+uniform float uTime;
+
+layout(location = 0) out vec4 outColor;  // the colour, and the level (0..1) as alpha
+
+const float PATCHES = 1.7;               // levels between the darkest and the lightest patch
+const float LAMP_REACH = 5.0;            // units
+const float LAMP_STEPS = 4.0;            // rings of lamp colour
+const vec3 LAMP_TINT = vec3(1.26, 1.02, 0.62);
+const float LAMP_RAMP = 4.0;
+const float RAIN_RAMP = 5.0;
+const float SNOW_RAMP = 6.0;
+
+// -------------------------------------------------------------
+// value noise
+// -------------------------------------------------------------
+// random numbers on a grid, blended smoothly between; clumps: three octaves of it
+float hash(vec2 p) {
+	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+float noise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(
+		mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+		mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),
+		f.y
+	);
+}
+float clumps(vec2 p) {
+	return noise(p) * 0.6 + noise(p * 2.3 + 7.0) * 0.28 + noise(p * 5.1 + 3.0) * 0.12;
+}
+
+// -------------------------------------------------------------
+// object shadows: shadow map
+// -------------------------------------------------------------
+// 1 in the sun, 0 behind an object. The two small numbers are the bias: without it a surface
+// shadows itself in stripes
+float sunReaches(vec3 p, vec3 normal) {
+	vec3 at = (uSunMatrix * vec4(p + normal * 0.06, 1.0)).xyz;
+	if (any(lessThan(at, vec3(0.0))) || any(greaterThan(at, vec3(1.0)))) return 1.0;
+	return at.z - 0.0006 > texture(uTexSun, at.xy).r ? 0.0 : 1.0;
+}
+
+// -------------------------------------------------------------
+// cloud shadows: drifting noise
+// -------------------------------------------------------------
+// 1 under clear sky, down to 0.25 under the middle of a cloud; they drift
+float cloudLight(vec3 p) {
+	vec2 at = p.xz - uSunDirection.xz / max(uSunDirection.y, 0.3) * p.y;
+	float cover = clumps(at * 0.11 - uWindDirection * 0.055 * uCloudTime + 20.0);
+	float edge = mix(0.95, 0.3, uClouds);
+	return 1.0 - 0.75 * smoothstep(edge, edge + 0.16, cover) * step(0.001, uClouds);
+}
+
+void main() {
+	// -------------------------------------------------------------
+	// deferred shading: read what the surface pass wrote
+	// -------------------------------------------------------------
+	ivec2 at = ivec2(gl_FragCoord.xy);
+	vec4 surface = texelFetch(uTexSurface, at, 0);
+	if (surface.r &lt; 0.5) {
+		outColor = vec4(0.0);
+		return;
+	}
+	vec3 normal = texelFetch(uTexNormal, at, 0).xyz;
+	vec3 p = texelFetch(uTexPosition, at, 0).xyz;
+	float ramp = floor(surface.r + 0.5);
+	float shade = surface.g;
+
+	// -------------------------------------------------------------
+	// snow cover: the ramp is swapped, patch by patch
+	// -------------------------------------------------------------
+	// what lies flat gets white where the noise is below the cover, so the patches grow; grass is
+	// covered tuft by tuft (one foot each), the accent blades and the flowers look out
+	bool flatTop = ramp == 1.0 || (ramp == 2.0 &amp;&amp; normal.y > 0.6);
+	if (uSnowCover > 0.0 &amp;&amp; flatTop &amp;&amp; surface.b &lt; 0.5) {
+		float height = noise(p.xz * 0.6 + 40.0) * 0.6 + noise(p.xz * 1.9 + 9.0) * 0.4;
+		if (height &lt; uSnowCover * 1.15 - 0.12) {
+			ramp = SNOW_RAMP;
+			shade = shade * 0.5 + 0.9; // snow throws light back
+		}
+	}
+
+	// -------------------------------------------------------------
+	// flat patches: low-frequency noise on the shade
+	// -------------------------------------------------------------
+	// the meadow is not even: wide patches of lusher and drier grass, each one flat colour.
+	// Only wide noise here: fine noise breaks the patches into grain
+	if (ramp == 1.0 || ramp == SNOW_RAMP) shade += (noise(p.xz * 0.2) * 0.8 + noise(p.xz * 0.5 + 5.0) * 0.2 - 0.5) * PATCHES;
+	if (ramp == 1.0 || ramp == 2.0) shade -= 0.45 * uWet; // wet is darker
+
+	// -------------------------------------------------------------
+	// directional light: sun or moon
+	// -------------------------------------------------------------
+	float direct = max(dot(normal, uSunDirection), 0.0);
+	// blades stand up: they catch a low sun the flat ground would miss
+	if (ramp == 1.0 || ramp == 3.0 || ramp >= RAIN_RAMP) direct = mix(direct, 0.62, 0.5);
+	direct *= uSunStrength;
+	direct *= sunReaches(p, normal) * cloudLight(p);
+
+	// -------------------------------------------------------------
+	// point light: the lamp
+	// -------------------------------------------------------------
+	// less with the distance, none from LAMP_REACH on
+	vec3 toLamp = uLampPosition - p;
+	float near = clamp(1.0 - length(toLamp) / LAMP_REACH, 0.0, 1.0);
+	float facing = max(dot(normal, normalize(toLamp)), 0.0) * 0.7 + 0.3;
+	float lamp = near * near * facing * uLampStrength * 2.2;
+	lamp *= 1.0 - 0.75 * smoothstep(0.1, 0.5, direct); // hardly seen in full sun
+
+	// -------------------------------------------------------------
+	// color quantization
+	// -------------------------------------------------------------
+	// the light counted in levels, the level an index into the ramp; the shade is added before
+	// the floor, so it moves a pixel over an edge sooner or later
+	float light = (uAmbient + direct + lamp * 0.7 + uFlash * 0.4) * float(LEVELS);
+	int level = clamp(int(floor(light + shade)), 0, LEVELS - 1);
+	vec3 color = uRamps[(int(ramp) - 1) * LEVELS + level];
+
+	// -------------------------------------------------------------
+	// color quantization of the lamp's tint
+	// -------------------------------------------------------------
+	// in steps too, else it would bring a gradient back
+	float glow = clamp(floor((lamp + shade * 0.08) * LAMP_STEPS + 0.35) / LAMP_STEPS, 0.0, 1.0);
+	if (ramp != LAMP_RAMP) {
+		color *= direct > 0.12 ? uLitTint : uShadeTint;
+		color *= mix(uWeatherTint, vec3(1.05, 1.1, 1.25), uFlash);
+		color = mix(color, uRamps[(int(ramp) - 1) * LEVELS + level] * LAMP_TINT, glow);
+	}
+
+	outColor = vec4(color, float(level) / float(LEVELS - 1));
+}
+</textarea></div> <div class="status svelte-hfsw0b"><!--[!--><span class="hint svelte-hfsw0b">applied live; a pause in typing compiles it</span><!--]--> <button class="pixel-button svelte-hfsw0b" disabled title="back to the original">reset</button></div></div><!----></div><!----></div><!--]--></section><!----></div><!--]--><!----> <div class="settings-slot svelte-1kiauf0"><section class="area svelte-n7didb"><h2 class="title svelte-n7didb">world</h2> <!--[!--><div class="body svelte-n7didb"><div class="settings-body svelte-1kiauf0"><div class="settings svelte-zlx6kj"><div class="row weathers svelte-zlx6kj"><!--[--><button class="pixel-button svelte-zlx6kj selected" title="clear, a few clouds, a light wind">sunny</button><button class="pixel-button svelte-zlx6kj" title="overcast: a weaker sun, softer shadows">cloudy</button><button class="pixel-button svelte-zlx6kj" title="strong gusts, the clouds run">windy</button><button class="pixel-button svelte-zlx6kj" title="rain, the ground gets wet">rain</button><button class="pixel-button svelte-zlx6kj" title="heavy slanted rain, dark, lightning">storm</button><button class="pixel-button svelte-zlx6kj" title="snow falls and slowly covers the ground">snow</button><!--]--></div> <!--[--><label class="row svelte-zlx6kj" title="the sun from 6 to 18, the moon at night"><span class="name svelte-zlx6kj">hour</span> <input type="range" min="0" max="24" step="0.05" value="15.5" aria-valuetext="15:30" class="svelte-zlx6kj"/> <span class="value svelte-zlx6kj">15:30</span></label><label class="row svelte-zlx6kj" title="how strong the lamp is"><span class="name svelte-zlx6kj">lamp</span> <input type="range" min="0" max="1.5" step="0.01" value="0.8" aria-valuetext="80 %" class="svelte-zlx6kj"/> <span class="value svelte-zlx6kj">80 %</span></label><label class="row svelte-zlx6kj" title="their shadows drift over the field"><span class="name svelte-zlx6kj">clouds</span> <input type="range" min="0" max="1" step="0.01" value="0.35" aria-valuetext="35 %" class="svelte-zlx6kj"/> <span class="value svelte-zlx6kj">35 %</span></label><label class="row svelte-zlx6kj" title="bends the grass in whole pixels, in gusts"><span class="name svelte-zlx6kj">wind</span> <input type="range" min="0" max="1" step="0.01" value="0.4" aria-valuetext="40 %" class="svelte-zlx6kj"/> <span class="value svelte-zlx6kj">40 %</span></label><label class="row svelte-zlx6kj" title="screen pixels per picture pixel"><span class="name svelte-zlx6kj">pixel</span> <input type="range" min="1" max="8" step="1" value="4" aria-valuetext="4 px" class="svelte-zlx6kj"/> <span class="value svelte-zlx6kj">4 px</span></label><label class="row svelte-zlx6kj" title="the square a tuft is drawn on, in picture pixels; its tallest blade takes under half"><span class="name svelte-zlx6kj">grass</span> <input type="range" min="24" max="96" step="2" value="40" aria-valuetext="40 px" class="svelte-zlx6kj"/> <span class="value svelte-zlx6kj">40 px</span></label><label class="row svelte-zlx6kj" title="how thick the blades are"><span class="name svelte-zlx6kj">blade</span> <input type="range" min="0.3" max="1.5" step="0.05" value="0.7" aria-valuetext="70 %" class="svelte-zlx6kj"/> <span class="value svelte-zlx6kj">70 %</span></label><!--]--> <div class="row svelte-zlx6kj"><span class="name svelte-zlx6kj">lamp is</span> <!--[--><button class="pixel-button svelte-zlx6kj" title="only the sun or the moon">off</button><button class="pixel-button svelte-zlx6kj selected" title="the lamp circles over the field">circle</button><button class="pixel-button svelte-zlx6kj" title="the lamp follows the mouse">pointer</button><!--]--></div> <div class="row svelte-zlx6kj"><span class="name svelte-zlx6kj">show</span> <!--[--><button class="pixel-button svelte-zlx6kj selected" aria-pressed="true" title="hide the stones">stones</button><button class="pixel-button svelte-zlx6kj selected" aria-pressed="true" title="hide the flowers">flowers</button><button class="pixel-button svelte-zlx6kj" aria-pressed="false" title="show the quads">quads</button><!--]--></div> <div class="row svelte-zlx6kj"><span class="name svelte-zlx6kj">day</span> <button class="pixel-button svelte-zlx6kj" title="lets the hour run: a day in 30 seconds">▶ run</button> <button class="pixel-button svelte-zlx6kj" title="all settings as at the start">reset</button></div> <p class="credit svelte-zlx6kj">WASD move · QE turn · RF zoom</p> <p class="credit svelte-zlx6kj">inspired by <a href="https://www.youtube.com/@t3ssel8r" target="_blank" rel="noreferrer">t3ssel8r</a>'s awesome work</p></div><!----></div><!----></div><!--]--></section><!----></div></main><!----><!--]--><!----><!----><!--]--><!--]--><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1pgkddp = {
+						base: new URL(".", location).pathname.slice(0, -1)
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.CMEOuiww.js"),
+						import("./_app/immutable/entry/app.DF6tqsTS.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 2, 10],
+							data: [{type:"data",data:null,uses:{}},null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>
